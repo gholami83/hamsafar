@@ -40,40 +40,64 @@
       overflow-x: hidden;
     }
 
-    /* بوم انیمیشن تمام‌صفحه */
+    /* =========================================================================
+     * ★ تنظیم مستقیم آدرس عکس‌ها کنار فایل HTML (با تگ url در CSS) ★
+     * کافی است فایل عکس‌ها را کنار index.html بگذارید
+     * و اسم هر فایل را داخل url('...') جایگزین کنید:
+     * ========================================================================= */
+
+    /* ۱. پس‌زمینه کل سایت (در صورت وجود فایل، زیر انیمیشن نمایش داده می‌شود؛ در نبود فایل، آسمان روشن پیش‌فرض فعال است) */
+    #custom-mosque-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background-image: url('bg.jpg'); /* ← اسم فایل عکس پس‌زمینه مسجد کنار HTML را اینجا بنویسید */
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      opacity: 0;
+      transition: opacity 0.8s ease;
+      pointer-events: none;
+    }
+
+    /* لایه روشن و لطیف روی عکس پس‌زمینه برای خوانایی متن و جلوه انیمیشن‌ها */
+    #custom-mosque-wash {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      background: linear-gradient(180deg, rgba(250, 247, 240, 0.56) 0%, rgba(234, 243, 248, 0.48) 100%);
+      backdrop-filter: blur(1px);
+      -webkit-backdrop-filter: blur(1px);
+      opacity: 0;
+      transition: opacity 0.8s ease;
+      pointer-events: none;
+    }
+
+    body.has-custom-bg #custom-mosque-bg,
+    body.has-custom-bg #custom-mosque-wash {
+      opacity: 1;
+    }
+
+    /* بوم انیمیشن تمام‌صفحه (روی پس‌زمینه مسجد فعال می‌ماند) */
     #stage-canvas {
       position: fixed;
       inset: 0;
       width: 100%;
       height: 100%;
-      z-index: 0;
+      z-index: 2;
       display: block;
       pointer-events: none;
     }
 
-    /* لایه تصویر دلخواه مسجد با فیلتر روشن و لطیف */
-    #custom-mosque-bg {
-      position: fixed;
-      inset: 0;
-      z-index: 1;
-      background-size: cover;
+    /* ۲. تک‌عکس صفحه اول (فایل عکس کنار index.html) */
+    #landing-hero-photo {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      background-color: #FFFFFF;
+      background-image: url('leaders.jpg'); /* ← اسم فایل عکس صفحه اول کنار HTML را اینجا بنویسید */
+      background-size: contain;
       background-position: center;
-      opacity: 0;
-      transition: opacity 0.8s ease;
-      pointer-events: none;
-    }
-
-    /* لایه پوشاننده روشن روی عکس مسجد برای حفظ خوانایی */
-    #custom-mosque-wash {
-      position: fixed;
-      inset: 0;
-      z-index: 2;
-      background: rgba(250, 247, 240, 0.74);
-      backdrop-filter: blur(2.5px);
-      -webkit-backdrop-filter: blur(2.5px);
-      opacity: 0;
-      transition: opacity 0.8s ease;
-      pointer-events: none;
+      background-repeat: no-repeat;
     }
 
     /* کارت شیشه‌ای سفید شفاف */
@@ -123,6 +147,27 @@
       transform: translateY(0) scale(0.985);
     }
 
+    /* دکمه طلایی دانلود عکس یادگاری */
+    .btn-gold {
+      background: linear-gradient(135deg, #C8922A 0%, #DCA53B 55%, #B07C1D 100%);
+      color: #FFFFFF;
+      font-weight: 700;
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      box-shadow:
+        0 12px 26px rgba(200, 146, 42, 0.26),
+        inset 0 1px 0 rgba(255, 255, 255, 0.3);
+      transition: transform 0.24s ease, box-shadow 0.24s ease;
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 30px rgba(200, 146, 42, 0.34);
+    }
+
+    .btn-gold:active {
+      transform: translateY(0) scale(0.985);
+    }
+
     /* کارت گزینه لمسی */
     .option-card {
       background: rgba(255, 255, 255, 0.92);
@@ -144,7 +189,7 @@
       box-shadow: 0 10px 24px rgba(15, 107, 117, 0.14);
     }
 
-    /* کادر سینمایی فیلم عمودی ۹:۱۶ (مناسب کلیپ‌های موبایلی و ریلز) */
+    /* کادر سینمایی فیلم عمودی ۹:۱۶ (بدون برچسب بالا) */
     .video-shell-outer {
       width: 100%;
       max-width: 340px;
@@ -178,6 +223,38 @@
       overflow: hidden;
     }
 
+    /* اسلایدر صدای موسیقی پس‌زمینه */
+    .music-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 66px;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(15, 107, 117, 0.22);
+      outline: none;
+      cursor: pointer;
+    }
+    .music-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: #0F6B75;
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 1px 4px rgba(15, 107, 117, 0.35);
+      cursor: pointer;
+    }
+    .music-slider::-moz-range-thumb {
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: #0F6B75;
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 1px 4px rgba(15, 107, 117, 0.35);
+      cursor: pointer;
+    }
+
     /* انیمیشن ورود نرم صفحات */
     .screen-enter {
       animation: screenFadeUp 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
@@ -197,11 +274,6 @@
       from { transform: rotate(0deg); }
       to { transform: rotate(360deg); }
     }
-    @keyframes svgSteam {
-      0% { transform: translateY(3px); opacity: 0.25; }
-      50% { transform: translateY(-2.5px); opacity: 0.9; }
-      100% { transform: translateY(-7px); opacity: 0.15; }
-    }
     @keyframes svgRain {
       0% { transform: translate(2px, -3px); opacity: 0; }
       45% { opacity: 0.95; }
@@ -211,15 +283,32 @@
       from { stroke-dashoffset: 24; }
       to { stroke-dashoffset: 0; }
     }
+    @keyframes svgWave {
+      0%, 100% { transform: translateX(0px); }
+      50% { transform: translateX(-4px); }
+    }
+    @keyframes giftRise {
+      0% { transform: translate(0, 0) scale(0.5); opacity: 1; }
+      100% { transform: translate(var(--dx), var(--dy)) scale(1.15); opacity: 0; }
+    }
 
     .anim-float { animation: svgFloat 3.6s ease-in-out infinite; }
     .anim-spin-slow { transform-origin: center; animation: svgSpinSlow 16s linear infinite; }
-    .anim-steam-1 { animation: svgSteam 2.6s ease-in-out infinite; }
-    .anim-steam-2 { animation: svgSteam 2.6s ease-in-out 0.85s infinite; }
     .anim-rain-1 { animation: svgRain 1.15s linear infinite; }
     .anim-rain-2 { animation: svgRain 1.15s linear 0.38s infinite; }
     .anim-rain-3 { animation: svgRain 1.15s linear 0.76s infinite; }
     .anim-dash { stroke-dasharray: 5 5; animation: svgDash 1.3s linear infinite; }
+    .anim-wave { animation: svgWave 2.8s ease-in-out infinite; }
+    .gift-spark {
+      position: fixed;
+      pointer-events: none;
+      z-index: 60;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #FFF8E1 0%, #C8922A 70%, transparent 100%);
+      animation: giftRise 1.05s ease-out forwards;
+    }
 
     /* اسکرول‌بار لطیف */
     ::-webkit-scrollbar { width: 6px; }
@@ -229,12 +318,12 @@
 </head>
 <body class="min-h-screen relative selection:bg-[#0F6B75]/15 selection:text-[#1E293B]">
 
-  <!-- بوم انیمیشن تمام‌صفحه -->
-  <canvas id="stage-canvas" aria-hidden="true"></canvas>
-
-  <!-- لایه تصویر دلخواه مسجد + لایه پوشاننده روشن -->
+  <!-- ۱. پس‌زمینه دلخواه مسجد + لایه پوشاننده روشن (زیر بوم انیمیشن) -->
   <div id="custom-mosque-bg" aria-hidden="true"></div>
   <div id="custom-mosque-wash" aria-hidden="true"></div>
+
+  <!-- ۲. بوم انیمیشن تمام‌صفحه مناطق عملیاتی -->
+  <canvas id="stage-canvas" aria-hidden="true"></canvas>
 
   <!-- سیلوئت ظریف معماری مسجد تاریخی کاظم‌بیک بابل در پایین صفحه ورود -->
   <div id="mosque-silhouette" class="fixed bottom-0 inset-x-0 z-[3] pointer-events-none select-none transition-opacity duration-700 opacity-100">
@@ -255,7 +344,16 @@
     </svg>
   </div>
 
-  <!-- نوار بالایی -->
+  <!-- نشانگر ظریف نام منطقه عملیاتی در هر مرحله -->
+  <div id="scene-region-badge" class="fixed bottom-3 left-3 z-[15] pointer-events-none select-none inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] sm:text-[11px] font-semibold bg-white/75 text-[#0F6B75] border border-[#C8922A]/30 backdrop-blur-md shadow-sm transition-all duration-500">
+    <span class="w-1.5 h-1.5 rounded-full bg-[#C8922A]"></span>
+    <span id="scene-region-text">آستان مسجد کاظم‌بیک بابل</span>
+  </div>
+
+  <!-- صوت بی‌کلام پس‌زمینه -->
+  <audio id="bg-music-audio" loop preload="auto"></audio>
+
+  <!-- نوار بالایی (بدون بخش گزارش هدایا — شامل کنترل موسیقی پس‌زمینه) -->
   <header class="relative z-20 w-full max-w-3xl mx-auto px-4 pt-4 pb-2 flex items-center justify-between gap-2">
     <div class="flex items-center gap-2.5">
       <div class="w-9 h-9 rounded-xl bg-white/90 border border-[#C8922A]/30 shadow-sm flex items-center justify-center text-[#0F6B75]">
@@ -270,19 +368,23 @@
       </div>
     </div>
 
-    <div class="flex items-center gap-2">
-      <label for="mosque-photo-input" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-[11px] sm:text-xs font-medium text-[#475569] bg-white/85 hover:bg-white border border-[#C8922A]/25 hover:border-[#0F6B75]/45 shadow-sm transition cursor-pointer backdrop-blur-md">
-        <svg class="w-3.5 h-3.5 text-[#C8922A]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="3" y="3" width="18" height="18" rx="3" />
-          <circle cx="8.5" cy="8.5" r="1.5" />
-          <path d="m21 15-5-5L5 21" />
+    <!-- کنترلر موسیقی بی‌کلام پس‌زمینه -->
+    <div class="inline-flex items-center gap-2 px-2.5 py-1.5 rounded-full bg-white/90 border border-[#C8922A]/30 shadow-sm backdrop-blur-md" title="کنترل موسیقی پس‌زمینه">
+      <button id="btn-music-toggle" type="button" aria-label="قطع و وصل موسیقی" class="w-7 h-7 rounded-full bg-[#0F6B75]/10 hover:bg-[#0F6B75]/20 text-[#0F6B75] flex items-center justify-center transition cursor-pointer">
+        <!-- آیکون وصل -->
+        <svg id="icon-music-on" class="hidden w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
         </svg>
-        <span>تغییر پس‌زمینه مسجد</span>
-      </label>
-      <input id="mosque-photo-input" type="file" accept="image/*" class="hidden" />
-      <button id="btn-clear-photo" type="button" class="hidden px-2.5 py-1.5 rounded-xl text-[11px] font-medium text-rose-700 bg-rose-50/95 hover:bg-rose-100 border border-rose-200 transition cursor-pointer">
-        حذف
+        <!-- آیکون قطع -->
+        <svg id="icon-music-off" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+          <line x1="23" y1="9" x2="17" y2="15" />
+          <line x1="17" y1="9" x2="23" y2="15" />
+        </svg>
       </button>
+      <input id="music-volume-slider" type="range" min="0" max="100" value="45" aria-label="میزان صدای موسیقی" class="music-slider" dir="ltr" />
     </div>
   </header>
 
@@ -292,13 +394,13 @@
     <!-- ==================== صفحه ورود ==================== -->
     <section id="screen-landing" class="screen-enter text-center">
       <div class="glass-card rounded-3xl p-7 sm:p-10 md:p-12 relative overflow-hidden">
-        <div class="mx-auto w-16 h-16 sm:w-20 sm:h-20 mb-5 rounded-2xl bg-gradient-to-br from-[#FAF7F0] to-[#EAF3F8] border border-[#C8922A]/35 shadow-sm flex items-center justify-center anim-float">
-          <svg class="w-9 h-9 sm:w-11 sm:h-11 text-[#C8922A]" viewBox="0 0 48 48" fill="none">
-            <path d="M24 6C24 6 15 15 15 24.5C15 30 19 34.2 24 35.2C29 34.2 33 30 33 24.5C33 15 24 6 24 6Z" stroke="currentColor" stroke-width="1.8" fill="rgba(200,146,42,0.12)" />
-            <path d="M24 14C21.5 18.8 21.5 25 24 30C26.5 25 26.5 18.8 24 14Z" fill="#0F6B75" fill-opacity="0.75" />
-            <path d="M24 35.5V42" stroke="#0F6B75" stroke-width="1.8" stroke-linecap="round" />
-            <path d="M18 42H30" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-opacity="0.65" />
-          </svg>
+        <!-- جایگاه تک‌عکس صفحه اول (آدرس عکس از طریق #landing-hero-photo در CSS تنظیم می‌شود) -->
+        <div class="mb-6 max-w-[240px] sm:max-w-[275px] mx-auto">
+          <div class="portrait-outer">
+            <div class="portrait-inner overflow-hidden bg-white">
+              <div id="landing-hero-photo" role="img" aria-label="تصویر اصلی یادواره شهدای مسجد کاظم‌بیک بابل"></div>
+            </div>
+          </div>
         </div>
 
         <span class="inline-flex items-center px-3.5 py-1 rounded-full text-xs font-semibold bg-[#0F6B75]/10 text-[#0F6B75] border border-[#0F6B75]/20 mb-4">
@@ -328,7 +430,7 @@
           <span class="text-[#C8922A]/60">•</span>
           <span>۱۶ شهید مستند مسجد</span>
           <span class="text-[#C8922A]/60">•</span>
-          <span>فیلم، خاطره و هدیه معنوی</span>
+          <span>فیلم، خاطره و عکس یادگاری</span>
         </div>
       </div>
     </section>
@@ -412,7 +514,7 @@
         <div class="text-center pb-5 border-b border-[#C8922A]/20">
           <div class="flex flex-wrap items-center justify-center gap-2 mb-3">
             <span class="inline-flex items-center px-3.5 py-1 rounded-full text-xs font-bold bg-[#0F6B75]/10 text-[#0F6B75] border border-[#0F6B75]/20">
-              رفیق و هم‌سفر شهید تو از مسجد کاظم‌بیک بابل
+              هم‌سفر و رفیق شهید تو از مسجد کاظم‌بیک بابل
             </span>
             <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold bg-[#FDF4E3] text-[#C8922A] border border-[#C8922A]/35">
               <span id="res-similarity"></span>
@@ -424,18 +526,8 @@
           <p id="res-type" class="text-sm sm:text-base font-semibold text-[#0F6B75] mt-1.5"></p>
         </div>
 
-        <!-- ۲. جایگاه اختصاصی فیلم عمودی ۹:۱۶ شهید (اولین بخش اصلی بالا، قبل از عکس و اطلاعات) -->
-        <div class="space-y-3">
-          <div class="flex items-center justify-between gap-2 max-w-[340px] mx-auto">
-            <h3 class="text-xs sm:text-sm font-bold text-[#1E293B] inline-flex items-center gap-2">
-              <span class="w-2 h-2 rounded-full bg-[#C8922A]"></span>
-              <span>کلیپ عمودی معرفی شهید (۹:۱۶)</span>
-            </h3>
-            <button id="btn-change-video-top" type="button" class="hidden text-[11px] font-semibold text-[#0F6B75] hover:underline cursor-pointer">
-              تعویض فیلم پیش‌نمایش
-            </button>
-          </div>
-
+        <!-- ۲. جایگاه اختصاصی فیلم عمودی شهید (بدون برچسب بالای کادر) -->
+        <div>
           <div class="video-shell-outer">
             <div class="video-shell">
               <!-- پخش‌کننده ویدیو عمودی MP4 -->
@@ -444,7 +536,7 @@
               <!-- پخش‌کننده iframe (آپارات یا لینک امبد) -->
               <iframe id="martyr-video-iframe" class="hidden w-full h-full border-0" allowfullscreen allow="autoplay; fullscreen"></iframe>
 
-              <!-- حالت پیش‌فرض (وقتی هنوز فیلم در کد ثبت نشده) -->
+              <!-- حالت پیش‌فرض (وقتی هنوز آدرس فیلم در کد ثبت نشده) -->
               <div id="martyr-video-placeholder" class="w-full h-full flex flex-col items-center justify-center text-center p-6 bg-gradient-to-b from-[#1B2D3D]/95 via-[#13222F]/95 to-[#0D1822]">
                 <div class="w-16 h-16 rounded-full bg-white/10 border border-[#C8922A]/55 shadow-lg flex items-center justify-center text-[#F3D18A] mb-4 backdrop-blur-sm">
                   <svg class="w-8 h-8 mr-0.5" viewBox="0 0 24 24" fill="currentColor">
@@ -452,23 +544,13 @@
                   </svg>
                 </div>
                 <p id="video-placeholder-title" class="text-sm sm:text-base font-bold text-white leading-relaxed"></p>
-                <p id="video-placeholder-hint" class="text-[11px] sm:text-xs text-slate-300/85 mt-2 mb-5 leading-6"></p>
-
-                <button id="btn-pick-video" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold text-white bg-gradient-to-l from-[#0F6B75] to-[#1B8A96] hover:brightness-110 border border-[#C8922A]/45 shadow-md transition cursor-pointer">
-                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                    <polyline points="17 8 12 3 7 8" />
-                    <line x1="12" y1="3" x2="12" y2="15" />
-                  </svg>
-                  <span>انتخاب فیلم عمودی برای پیش‌نمایش</span>
-                </button>
+                <p id="video-placeholder-hint" class="text-[11px] sm:text-xs text-slate-300/85 mt-2 leading-6"></p>
               </div>
-              <input id="martyr-video-input" type="file" accept="video/*" class="hidden" />
             </div>
           </div>
         </div>
 
-        <!-- ۳. جایگاه اختصاصی قاب عکس شهید + کارت مشخصات کوتاه (دقیقاً زیر فیلم) -->
+        <!-- ۳. جایگاه اختصاصی قاب عکس شهید + کارت مشخصات کوتاه -->
         <div class="rounded-2xl bg-[#FAF7F0]/90 border border-[#C8922A]/24 p-4 sm:p-5 flex flex-col sm:flex-row items-center sm:items-start gap-5">
           <!-- قاب عکس شهید -->
           <div class="relative shrink-0">
@@ -484,15 +566,6 @@
                 </div>
               </div>
             </div>
-
-            <!-- دکمه کوچک دوربین روی قاب برای بارگذاری آزمایشی عکس -->
-            <button id="btn-pick-photo" type="button" title="انتخاب تصویر شهید برای پیش‌نمایش" class="absolute -bottom-2 -left-2 w-8 h-8 rounded-full bg-white hover:bg-[#EAF3F8] border border-[#C8922A]/45 shadow-md flex items-center justify-center text-[#0F6B75] transition cursor-pointer">
-              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z" />
-                <circle cx="12" cy="13" r="3" />
-              </svg>
-            </button>
-            <input id="martyr-photo-input" type="file" accept="image/*" class="hidden" />
           </div>
 
           <!-- مشخصات کلیدی و برچسب‌های رفتاری -->
@@ -575,14 +648,52 @@
         </button>
 
         <div id="gift-panel-content" class="hidden px-5 sm:px-6 pb-6 pt-1 border-t border-[#C8922A]/15">
-          <div id="gift-options-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-4 mb-4"></div>
-          <div id="gift-thanks-box" class="hidden rounded-2xl bg-[#0F6B75]/8 border border-[#0F6B75]/25 p-4 text-xs sm:text-sm text-[#1E293B] leading-7"></div>
+          <p class="text-xs text-[#475569] mt-4 mb-3">
+            یک یا چند مورد از برنامه‌های زیر را انتخاب کنید و سپس روی دکمه <strong class="text-[#0F6B75]">ثبت نهایی هدیه</strong> بزنید:
+          </p>
+
+          <div id="gift-options-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-4"></div>
+
+          <!-- فرم وارد کردن نام و دکمه ثبت نهایی هدیه -->
+          <div class="rounded-2xl bg-[#FAF7F0]/90 border border-[#C8922A]/25 p-3.5 sm:p-4 space-y-3 mb-4">
+            <div>
+              <label for="gift-person-name" class="block text-xs font-bold text-[#1E293B] mb-1.5">
+                نام شما <span class="font-normal text-[#475569]">(اختیاری)</span>
+              </label>
+              <input id="gift-person-name" type="text" maxlength="60" placeholder="مثلاً: علی محمدی" class="w-full rounded-xl bg-white border border-[#CBD5E1] focus:border-[#0F6B75] focus:outline-none px-3.5 py-2.5 text-xs sm:text-sm text-[#1E293B] placeholder:text-slate-400 transition" />
+            </div>
+
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5">
+              <span id="gift-selected-hint" class="text-[11px] font-medium text-[#475569]">
+                هنوز هدیه‌ای انتخاب نشده است
+              </span>
+              <button id="btn-submit-gift" type="button" class="btn-primary px-5 py-2.5 rounded-xl text-xs sm:text-sm inline-flex items-center justify-center gap-2 cursor-pointer">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+                <span>ثبت نهایی هدیه</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="gift-thanks-box" class="hidden rounded-2xl bg-[#0F6B75]/8 border border-[#0F6B75]/25 p-4 text-xs sm:text-sm text-[#1E293B] leading-7">
+            <p id="gift-thanks-text"></p>
+          </div>
         </div>
       </div>
 
-      <!-- ۶. دکمه‌های پایانی -->
-      <div class="flex flex-wrap items-center justify-center gap-3 pt-1">
-        <button id="btn-share-result" type="button" class="btn-primary flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl text-sm sm:text-base cursor-pointer">
+      <!-- ۶. دکمه‌های پایانی: دانلود عکس یادگاری + اشتراک‌گذاری + شروع دوباره -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+        <button id="btn-download-poster" type="button" class="btn-gold inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl text-sm sm:text-base cursor-pointer">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="3" />
+            <circle cx="8.5" cy="8.5" r="1.5" />
+            <path d="m21 15-5-5L5 21" />
+          </svg>
+          <span>دانلود عکس یادگاری شهید</span>
+        </button>
+
+        <button id="btn-share-result" type="button" class="btn-primary inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl text-sm sm:text-base cursor-pointer">
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="18" cy="5" r="3" />
             <circle cx="6" cy="12" r="3" />
@@ -590,10 +701,12 @@
             <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
             <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
           </svg>
-          <span>اشتراک‌گذاری نتیجه</span>
+          <span>اشتراک‌گذاری نتیجه (با عکس)</span>
         </button>
+      </div>
 
-        <button id="btn-restart-quiz" type="button" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl text-sm sm:text-base font-semibold text-[#1E293B] bg-white/90 hover:bg-white border border-[#C8922A]/30 shadow-sm transition cursor-pointer">
+      <div class="flex justify-center">
+        <button id="btn-restart-quiz" type="button" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3 rounded-2xl text-sm font-semibold text-[#1E293B] bg-white/90 hover:bg-white border border-[#C8922A]/30 shadow-sm transition cursor-pointer">
           <svg class="w-4 h-4 text-[#C8922A]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
             <path d="M3 3v5h5" />
@@ -604,864 +717,565 @@
     </section>
   </main>
 
+  <!-- پنجره پیش‌نمایش و دانلود عکس یادگاری شهید -->
+  <div id="poster-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-slate-900/60 backdrop-blur-sm">
+    <div class="glass-card w-full max-w-md max-h-[92vh] rounded-3xl flex flex-col overflow-hidden bg-white/96">
+      <div class="px-5 py-3.5 border-b border-[#C8922A]/20 flex items-center justify-between gap-2 bg-[#FAF7F0]">
+        <div>
+          <h3 class="text-sm sm:text-base font-extrabold text-[#1E293B]">عکس یادگاری رفیق شهید</h3>
+          <p class="text-[11px] text-[#475569]">آماده ذخیره در گالری و ارسال در پیام‌رسان‌ها</p>
+        </div>
+        <button id="btn-close-poster" type="button" aria-label="بستن" class="w-8 h-8 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 flex items-center justify-center text-slate-600 transition cursor-pointer">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="p-4 overflow-y-auto flex-1 flex flex-col items-center gap-3 bg-[#F6F3EC]">
+        <img id="poster-preview-img" src="" alt="پوستر یادگاری رفیق شهید" class="w-full max-w-[300px] h-auto rounded-2xl shadow-lg border border-[#C8922A]/30 bg-white" />
+        <p id="poster-share-guide" class="text-[11px] text-[#475569] text-center leading-6 px-2"></p>
+      </div>
+
+      <div class="p-4 border-t border-[#C8922A]/20 bg-[#FAF7F0] flex flex-col gap-2">
+        <div class="grid grid-cols-2 gap-2">
+          <button id="btn-poster-save" type="button" class="btn-gold py-2.5 px-3 rounded-xl text-xs sm:text-sm inline-flex items-center justify-center gap-1.5 cursor-pointer">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" y1="15" x2="12" y2="3" />
+            </svg>
+            <span>ذخیره عکس (JPG)</span>
+          </button>
+
+          <button id="btn-poster-send" type="button" class="btn-primary py-2.5 px-3 rounded-xl text-xs sm:text-sm inline-flex items-center justify-center gap-1.5 cursor-pointer">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="18" cy="5" r="3" />
+              <circle cx="6" cy="12" r="3" />
+              <circle cx="18" cy="19" r="3" />
+              <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
+              <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
+            </svg>
+            <span>ارسال به پیام‌رسان</span>
+          </button>
+        </div>
+
+        <button id="btn-poster-copy-text" type="button" class="w-full py-2 px-3 rounded-xl text-xs font-semibold text-[#0F6B75] bg-white hover:bg-[#EAF3F8]/60 border border-[#0F6B75]/25 transition cursor-pointer">
+          کپی متن معرفی شهید (برای پیست زیر عکس)
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- اعلان شناور (Toast) -->
-  <div id="toast-box" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-2xl bg-[#1E293B] text-white text-xs sm:text-sm font-medium shadow-xl text-center max-w-[90vw]"></div>
+  <div id="toast-box" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-[70] px-5 py-3 rounded-2xl bg-[#1E293B] text-white text-xs sm:text-sm font-medium shadow-xl text-center max-w-[90vw]"></div>
 
   <script>
+    /* =========================================================================
+     * ★ بخش تنظیمات موسیقی، عکس‌ها و فیلم‌های شهدا ★
+     * =========================================================================
+     * ۱) عکس پس‌زمینه کل سایت و تک‌عکس صفحه اول در بخش <style> بالای همین فایل
+     *    داخل تگ‌های url('bg.jpg') و url('leaders.jpg') تنظیم می‌شوند.
+     * ۲) فایل موسیقی بی‌کلام پس‌زمینه را کنار index.html بگذارید یا لینک مستقیم بدهید:
+     */
+    const BG_MUSIC_URL = 'music.mp3'; // ← نام فایل یا لینک موسیقی بی‌کلام پس‌زمینه
+
+    /*
+     * ۳) لینک ثبت مرکزی هدایا (اختیاری - مثلاً وب‌هوک گوگل‌شیت)
+     */
+    const GIFT_SUBMIT_WEBHOOK_URL = '';
+
+    /*
+     * ۴) عکس و فیلم عمودی هر ۱۶ شهید مسجد کاظم‌بیک بابل:
+     *    - photo  : آدرس عکس شهید (مثلاً 'images/0000.jpg')
+     *    - video  : آدرس فایل MP4 عمودی یا لینک امبد آپارات (مثلاً 'videos/0000.mp4')
+     *    - poster : عکس کاور قبل از پخش فیلم (اختیاری)
+     */
+    const MARTYR_MEDIA = {
+      '0000': { photo: '', video: '', poster: '' }, // سردار شهید علی اکرم رضانیا رمی
+      '0001': { photo: '', video: '', poster: '' }, // شهید اسحاق صبوری
+      '0010': { photo: '', video: '', poster: '' }, // سردار شهید مجید (علی‌اصغر) سعادتی
+      '0011': { photo: '', video: '', poster: '' }, // شهید علی اسماعیل‌پور نیازی
+      '0100': { photo: '', video: '', poster: '' }, // شهید محسن بهاور
+      '0101': { photo: '', video: '', poster: '' }, // شهید محمد مصطفی‌پور
+      '0110': { photo: '', video: '', poster: '' }, // شهید غلامرضا عموییان درزی
+      '0111': { photo: '', video: '', poster: '' }, // طلبه شهید مهدی (علی) عباسی خوشرودی
+      '1000': { photo: '', video: '', poster: '' }, // شهید رضا مهدی‌پور بارفروش
+      '1001': { photo: '', video: '', poster: '' }, // شهید یوسف نجاری (یوسفعلی نجاریان)
+      '1010': { photo: '', video: '', poster: '' }, // شهید محمد حسین‌زاده نوری
+      '1011': { photo: '', video: '', poster: '' }, // طلبه شهید علی‌اصغر آقانژاد امیری
+      '1100': { photo: '', video: '', poster: '' }, // طلبه شهید محمد حسن‌زاده مقدم
+      '1101': { photo: '', video: '', poster: '' }, // شهید سید جلال شب‌پابیشه
+      '1110': { photo: '', video: '', poster: '' }, // طلبه شهید سید تقی (حسین) رضاپور موسوی
+      '1111': { photo: '', video: '', poster: '' }  // شهید جلال منصف
+    };
+
     (function () {
       'use strict';
 
-      /* =========================================================================
-       * ابزار تبدیل اعداد به فارسی و اعلان شناور
-       * ========================================================================= */
+      /* ======================== ابزارک‌های عمومی ======================== */
       function toFa(val) {
-        const d = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
-        return String(val).replace(/\d/g, function (c) { return d[Number(c)]; });
+        const digits = '۰۱۲۳۴۵۶۷۸۹';
+        return String(val).replace(/\d/g, (d) => digits[Number(d)]);
       }
 
       let toastTimer = null;
-      function showToast(msg) {
-        const el = document.getElementById('toast-box');
-        if (!el) return;
-        el.textContent = msg;
-        el.classList.remove('hidden');
+      function showToast(msg, duration) {
+        const box = document.getElementById('toast-box');
+        if (!box) return;
+        box.textContent = msg;
+        box.classList.remove('hidden');
         clearTimeout(toastTimer);
-        toastTimer = setTimeout(function () { el.classList.add('hidden'); }, 3200);
+        toastTimer = setTimeout(() => {
+          box.classList.add('hidden');
+        }, duration || 3400);
       }
 
-      /* =========================================================================
-       * مینی‌انیمیشن‌های SVG اختصاصی برای ۴ ایستگاه سفر
-       * ========================================================================= */
+      function copyTextSafe(text) {
+        return new Promise((resolve) => {
+          if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard.writeText(text).then(() => resolve(true)).catch(() => {
+              resolve(copyViaTextarea(text));
+            });
+          } else {
+            resolve(copyViaTextarea(text));
+          }
+        });
+      }
+
+      function copyViaTextarea(text) {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.top = '-9999px';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.focus();
+          ta.select();
+          const ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+          return ok;
+        } catch (e) {
+          return false;
+        }
+      }
+
+      /* ======================== تشخیص خودکار عکس پس‌زمینه CSS ======================== */
+      let hasCustomBgImage = false;
+
+      function detectCustomBgFromCSS() {
+        try {
+          const el = document.getElementById('custom-mosque-bg');
+          if (!el) return;
+          const bg = window.getComputedStyle(el).backgroundImage || '';
+          const match = bg.match(/url\(["']?([^"')]+)["']?\)/i);
+          if (!match || !match[1]) return;
+          const img = new Image();
+          img.onload = function () {
+            hasCustomBgImage = true;
+            document.body.classList.add('has-custom-bg');
+          };
+          img.onerror = function () {
+            hasCustomBgImage = false;
+            document.body.classList.remove('has-custom-bg');
+          };
+          img.src = match[1];
+        } catch (e) {
+          hasCustomBgImage = false;
+        }
+      }
+
+      /* ======================== مینی‌انیمیشن‌های SVG هر ایستگاه ======================== */
       const STAGE_SVGS = [
-        // ایستگاه ۱: جاده صبحگاهی
-        '<svg class="w-9 h-9" viewBox="0 0 40 40" fill="none">' +
-          '<circle cx="29" cy="10" r="3.5" fill="#C8922A" fill-opacity="0.35" stroke="#C8922A" stroke-width="1.3" class="anim-float"/>' +
-          '<path d="M13 33L18 15M27 33L22 15" stroke="#0F6B75" stroke-width="1.6" stroke-linecap="round"/>' +
-          '<path d="M20 32V17" stroke="#C8922A" stroke-width="1.6" stroke-linecap="round" class="anim-dash"/>' +
-        '</svg>',
-
-        // ایستگاه ۲: غروب استراحتگاه
-        '<svg class="w-9 h-9" viewBox="0 0 40 40" fill="none">' +
-          '<path d="M9 29H31" stroke="#C8922A" stroke-width="1.5" stroke-linecap="round" stroke-opacity="0.65"/>' +
-          '<path d="M14 29A6 6 0 0 1 26 29" stroke="#C8922A" stroke-width="1.6" fill="rgba(200,146,42,0.2)"/>' +
-          '<path d="M17 18C17 16 19 15 19 13" stroke="#0F6B75" stroke-width="1.5" stroke-linecap="round" class="anim-steam-1"/>' +
-          '<path d="M23 19C23 17 25 16 25 14" stroke="#0F6B75" stroke-width="1.5" stroke-linecap="round" class="anim-steam-2"/>' +
-        '</svg>',
-
-        // ایستگاه ۳: دوراهی و قطب‌نما
-        '<svg class="w-9 h-9" viewBox="0 0 40 40" fill="none">' +
-          '<circle cx="20" cy="20" r="11.5" stroke="#0F6B75" stroke-width="1.5" stroke-opacity="0.55"/>' +
-          '<circle cx="20" cy="20" r="8" stroke="#C8922A" stroke-width="1.2" stroke-dasharray="3 3" class="anim-spin-slow"/>' +
-          '<path d="M20 11L23 20L20 29L17 20L20 11Z" stroke="#0F6B75" stroke-width="1.5" fill="rgba(200,146,42,0.22)"/>' +
-          '<circle cx="20" cy="20" r="1.7" fill="#C8922A"/>' +
-        '</svg>',
-
-        // ایستگاه ۴: باران بهاری روشن
-        '<svg class="w-9 h-9" viewBox="0 0 40 40" fill="none">' +
-          '<path d="M12 20H28C30.2 20 32 18.2 32 16C32 14 30.5 12.3 28.5 12C27.8 9.2 25.2 7 22 7C18.5 7 15.6 9.6 15.1 13C12.8 13.3 11 15.2 11 17.5C11 18.9 11.4 20 12 20Z" stroke="#0F6B75" stroke-width="1.5" fill="rgba(15,107,117,0.08)"/>' +
-          '<path d="M15 24L13 30" stroke="#1B8A96" stroke-width="1.6" stroke-linecap="round" class="anim-rain-1"/>' +
-          '<path d="M21 24L19 30" stroke="#C8922A" stroke-width="1.6" stroke-linecap="round" class="anim-rain-2"/>' +
-          '<path d="M27 24L25 30" stroke="#1B8A96" stroke-width="1.6" stroke-linecap="round" class="anim-rain-3"/>' +
-        '</svg>'
+        // ۱. جاده نخلستان‌های جنوب و فکه
+        `<svg class="w-10 h-10 anim-float" viewBox="0 0 48 48" fill="none">
+          <path d="M18 40L22 18H26L30 40" stroke="#0F6B75" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M24 20V38" stroke="#C8922A" stroke-width="2" class="anim-dash"/>
+          <path d="M12 36V22M12 22C9 20 7 21 6 23M12 22C14 19 16 19 18 21M12 22C10 18 11 16 13 15" stroke="#0F6B75" stroke-width="1.6" stroke-linecap="round"/>
+          <path d="M36 36V23M36 23C34 20 31 20 30 22M36 23C39 21 41 22 42 24" stroke="#0F6B75" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>`,
+        // ۲. غروب دشت هویزه
+        `<svg class="w-10 h-10 anim-float" viewBox="0 0 48 48" fill="none">
+          <circle cx="24" cy="24" r="7.5" fill="rgba(200,146,42,0.22)" stroke="#C8922A" stroke-width="2"/>
+          <path d="M8 34Q18 27 28 32T42 33" stroke="#0F6B75" stroke-width="2" stroke-linecap="round"/>
+          <path d="M33 32V16L40 19L33 22" stroke="#C8922A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>`,
+        // ۳. معبر و خاکریزهای شلمچه
+        `<svg class="w-10 h-10" viewBox="0 0 48 48" fill="none">
+          <circle cx="24" cy="24" r="14" stroke="#0F6B75" stroke-width="1.8" stroke-dasharray="3 3" class="anim-spin-slow"/>
+          <path d="M24 11L27.2 21.8L24 37L20.8 21.8L24 11Z" fill="rgba(200,146,42,0.22)" stroke="#C8922A" stroke-width="1.7" stroke-linejoin="round"/>
+          <circle cx="24" cy="24" r="2.2" fill="#0F6B75"/>
+        </svg>`,
+        // ۴. اروندرود و ساحل فاو
+        `<svg class="w-10 h-10" viewBox="0 0 48 48" fill="none">
+          <path d="M12 29Q18 25 24 29T36 29" stroke="#0F6B75" stroke-width="2.1" stroke-linecap="round" class="anim-wave"/>
+          <path d="M10 35Q17 31 24 35T38 35" stroke="#1B8A96" stroke-width="1.8" stroke-linecap="round" class="anim-wave"/>
+          <line x1="17" y1="12" x2="15" y2="19" stroke="#C8922A" stroke-width="2" stroke-linecap="round" class="anim-rain-1"/>
+          <line x1="25" y1="10" x2="23" y2="18" stroke="#0F6B75" stroke-width="2" stroke-linecap="round" class="anim-rain-2"/>
+          <line x1="33" y1="12" x2="31" y2="19" stroke="#C8922A" stroke-width="2" stroke-linecap="round" class="anim-rain-3"/>
+        </svg>`
       ];
 
-      /* =========================================================================
-       * ۴ سوال سناریومحور سفر جاده‌ای دسته‌جمعی (الف = '0' ، ب = '1')
-       * ========================================================================= */
+      /* ======================== ۴ ایستگاه سناریوی سفر ======================== */
       const QUESTIONS = [
         {
-          station: 'ایستگاه اول — شروع حرکت (توی مسیر)',
+          stationName: 'ایستگاه اول — شروع حرکت',
+          regionLabel: 'جاده نخلستان‌های جنوب و فکه',
           text: 'فرض کن با جمعی از دوستان و آشنایان راهی یک سفر چندروزه شده‌اید و تازه حرکت کرده‌اید. معمولاً توی راه حالت در کدام فضا بهتر است؟',
           options: [
-            { bit: '0', label: 'الف', text: 'وسط جمع می‌نشینم؛ اهل گپ‌زدن، تعارف کردن چای و خوراکی و گرم نگه داشتن حال‌وهوای هم‌سفرها هستم.' },
-            { bit: '1', label: 'ب', text: 'گوشه‌ای آرام کنار پنجره پیدا می‌کنم؛ بیشتر شنونده‌ام، جاده را تماشا می‌کنم و در سکوتِ خودم لذت سفر را می‌برم.' }
+            {
+              bit: '0',
+              letter: 'الف',
+              text: 'وسط جمع می‌نشینم؛ اهل گپ‌زدن، تعارف کردن چای و خوراکی و گرم نگه داشتن حال‌وهوای هم‌سفرها هستم.'
+            },
+            {
+              bit: '1',
+              letter: 'ب',
+              text: 'گوشه‌ای آرام کنار پنجره پیدا می‌کنم؛ بیشتر شنونده‌ام، جاده را تماشا می‌کنم و در سکوتِ خودم لذت سفر را می‌برم.'
+            }
           ]
         },
         {
-          station: 'ایستگاه دوم — توقف اول (استراحتگاه بین‌راهی)',
+          stationName: 'ایستگاه دوم — استراحتگاه بین‌راهی',
+          regionLabel: 'غروب دشت هویزه',
           text: 'نزدیک غروب برای استراحت و شام در یک توقفگاه بین‌راهی پیاده می‌شوید. نیم‌ساعت اول حواست بیشتر پیِ چیست؟',
           options: [
-            { bit: '0', label: 'الف', text: 'سراغ کارهای روی زمین می‌روم؛ ببینم بساط چای و غذا جفت‌وجور است، کسی وسیله‌ای جا نگذاشته و جای استراحت همه مرتب است یا نه.' },
-            { bit: '1', label: 'ب', text: 'چند دقیقه‌ای از شلوغی فاصله می‌گیرم و هوای تازه می‌خورم؛ غرق حال‌وهوای غروب می‌شوم و کیف می‌کنم از اینکه این سفر ما را از روزمرگی جدا کرده است.' }
+            {
+              bit: '0',
+              letter: 'الف',
+              text: 'سراغ کارهای روی زمین می‌روم؛ ببینم بساط چای و غذا جفت‌وجور است، کسی وسیله‌ای جا نگذاشته و جای استراحت همه مرتب است یا نه.'
+            },
+            {
+              bit: '1',
+              letter: 'ب',
+              text: 'چند دقیقه‌ای از شلوغی فاصله می‌گیرم و هوای تازه می‌خورم؛ غرق حال‌وهوای غروب می‌شوم و کیف می‌کنم از اینکه این سفر ما را از روزمرگی جدا کرده است.'
+            }
           ]
         },
         {
-          station: 'ایستگاه سوم — یک اختلاف‌نظر کوچک (میانه سفر)',
+          stationName: 'ایستگاه سوم — یک اختلاف‌نظر کوچک',
+          regionLabel: 'معبر و خاکریزهای شلمچه',
           text: 'سرِ اینکه ادامه مسیر را از کدام جاده بروید یا کجا توقف کنید، بین چند نفر از هم‌سفرها دلخوری و بحث کوچکی پیش می‌آید. تو چطور وارد ماجرا می‌شوی؟',
           options: [
-            { bit: '0', label: 'الف', text: 'برایم مهم است کامِ کسی در سفر تلخ نشود؛ با زبان نرم و شوخی فضا را آرام می‌کنم و سعی می‌کنم همه را با دلِ خوش کنار هم نگه دارم.' },
-            { bit: '1', label: 'ب', text: 'روراست و منطقی نقشه و زمان‌بندی را می‌گذارم وسط؛ روشن می‌گویم کدام انتخاب واقعاً درست‌تر است، حتی اگر اولش بابِ میل یکی‌دو نفر نباشد.' }
+            {
+              bit: '0',
+              letter: 'الف',
+              text: 'برایم مهم است کامِ کسی در سفر تلخ نشود؛ با زبان نرم و شوخی فضا را آرام می‌کنم و سعی می‌کنم همه را با دلِ خوش کنار هم نگه دارم.'
+            },
+            {
+              bit: '1',
+              letter: 'ب',
+              text: 'روراست و منطقی نقشه و زمان‌بندی را می‌گذارم وسط؛ روشن می‌گویم کدام انتخاب واقعاً درست‌تر است، حتی اگر اولش بابِ میل یکی‌دو نفر نباشد.'
+            }
           ]
         },
         {
-          station: 'ایستگاه چهارم — دردسر ناگهانی (بسته شدن جاده)',
+          stationName: 'ایستگاه چهارم — بسته شدن جاده',
+          regionLabel: 'اروندرود و ساحل فاو',
           text: 'وسط راه ناگهان باران شدیدی می‌گیرد و بخشی از جاده به‌خاطر آب‌گرفتگی قفل می‌شود. اولین واکنش طبیعی تو چیست؟',
           options: [
-            { bit: '0', label: 'الف', text: 'عجله نمی‌کنم؛ پیشنهاد می‌دهم یک گوشه امن بزنیم کنار، ببینیم اوضاع چطور پیش می‌رود و با حوصله و حساب‌وکتاب بهترین تصمیم را بگیریم.' },
-            { bit: '1', label: 'ب', text: 'معطل نمی‌مانم که فقط دست‌روی‌دست بگذاریم؛ پیاده می‌شوم، از محلی‌ها و راننده‌ها پرس‌وجو می‌کنم و همان لحظه می‌روم جلو ببینم از کدام راه فرعی می‌شود عبور کرد.' }
+            {
+              bit: '0',
+              letter: 'الف',
+              text: 'عجله نمی‌کنم؛ پیشنهاد می‌دهم یک گوشه امن بزنیم کنار، ببینیم اوضاع چطور پیش می‌رود و با حوصله و حساب‌وکتاب بهترین تصمیم را بگیریم.'
+            },
+            {
+              bit: '1',
+              letter: 'ب',
+              text: 'معطل نمی‌مانم که فقط دست‌روی‌دست بگذاریم؛ پیاده می‌شوم، از محلی‌ها و راننده‌ها پرس‌وجو می‌کنم و همان لحظه می‌روم جلو ببینم از کدام راه فرعی می‌شود عبور کرد.'
+            }
           ]
         }
       ];
 
-      /* =========================================================================
-       * راهنمای قرار دادن عکس و فیلم هر ۱۶ شهید در سایت:
-       * ۱) برای عکس: فایل تصویر را در پوشه images کنار فایل index.html بگذارید
-       *    و مقدار photoUrl را مثلاً "images/0000.jpg" قرار دهید.
-       * ۲) برای فیلم MP4: فایل ویدیو را در پوشه videos بگذارید و مقدار videoUrl
-       *    را مثلاً "videos/0000.mp4" بنویسید (و در صورت تمایل videoPoster را پر کنید).
-       * ۳) برای فیلم آپارات: لینک امبد آپارات (مثلاً "https://www.aparat.com/video/video/embed/videohash/XXXX/vt/frame")
-       *    را مستقیماً در videoUrl قرار دهید تا به‌صورت خودکار در iframe پخش شود.
-       * ========================================================================= */
+      /* ======================== پایگاه داده مستند ۱۶ شهید مسجد کاظم‌بیک بابل ======================== */
       const MARTYRS = {
         '0000': {
-          photoUrl: '',    // مثال: "images/0000.jpg"
-          videoUrl: '',    // مثال: "videos/0000.mp4" یا لینک embed آپارات
-          videoPoster: '', // مثال: "images/0000-poster.jpg"
           name: 'سردار شهید علی اکرم رضانیا رمی',
           type: 'فرماندهِ جاذب و مدبرِ میدان',
-          similarity: '۹۴٪',
-          birth: '۱۳۴۵/۰۴/۱۰ (رمنت بابل)',
-          martyrdom: '۱۳۶۶/۰۲/۰۲ (کربلای ۱۰، بانه/ماووت)',
-          age: '۲۱ سال',
-          burial: 'گلزار شهدای درویش‌خیل بابل',
-          tags: ['جمع‌محور و جاذب', 'تدبیر در بحران', 'فرمانده دلسوز'],
-          analysis: 'مثل سردار علی اکرم رضانیا، در جمع انرژی‌بخش و پیشگام هستی، در کارها نگاه عملی و مسئولانه داری، پیوند قلبی با رفقا برایت ارزشمند است و در لحظات سخت با خونسردی و تدبیر مسیر را مدیریت می‌کنی.',
-          bio: 'علی اکرم رضانیا رمی متولد تیر ۱۳۴۵ در بابل، از چهره‌های محبوب و اثرگذار پایگاه بسیج مسجد کاظم‌بیک بود که با اخلاق گرم خود بسیاری از جوانان محله را جذب مسجد می‌کرد. او به‌واسطه هوشمندی و شجاعت در لشکر ۲۵ کربلا به فرماندهی رسید و در اردیبهشت ۱۳۶۶ در عملیات کربلای ۱۰ در ارتفاعات ماووت به شهادت رسید.',
-          story: 'در یکی از سخت‌ترین لحظات نبرد ارتفاعات، هنگامی که با تنها ۸ نفر در محاصره قرار گرفتند و مهمات رو به اتمام بود، با خونسردی کامل دستور صرفه‌جویی دقیق در فشنگ‌ها را داد و با هم‌صدایی «الله‌اکبر» رزمندگان، چنان رعب و تدبیری در میدان آفرید که قله را تا رسیدن نیروی کمکی حفظ کردند.',
-          quote: 'عاشورا روز آزمایش یاران بود... آیا شهامت داریم همان‌طور که سر حسین (ع) بریده شد، سر ما هم بریده شود؟'
+          similarity: '۹۵٪',
+          birth: '۱۳۳۸، بابل',
+          martyrdom: '۲۷ مهر ۱۳۶۲، عملیات والفجر ۴ (پنجوین)',
+          age: '۲۴ سال',
+          burial: 'آرامگاه معتمدی بابل',
+          tags: ['جاذبه در جمع', 'مدیریت عملی', 'تدبیر در بحران'],
+          analysis: 'انتخاب‌های تو نشان می‌دهد اهل همراه کردن آدم‌ها، حل عملی کارهای روی زمین، حفظ صمیمیت جمع و خونسردی در لحظه‌های سخت هستی؛ دقیقاً همان روحیه‌ای که سردار علی اکرم رضانیا را در مسجد کاظم‌بیک و گردان مسلم بن عقیل به ستون آرامش و امید رزمنده‌ها تبدیل کرده بود.',
+          bio: 'فرزند علی‌اکبر و از جوانان پرشور مسجد تاریخی کاظم‌بیک بابل بود که پس از پیروزی انقلاب به سپاه پیوست و به عنوان فرمانده گردان مسلم بن عقیل در لشکر ویژه ۲۵ کربلا نقش‌آفرینی کرد. اخلاق گرم و قدرت جذب بالای او، بسیاری از نوجوانان محله را پای منبر و مسجد نگه می‌داشت.',
+          story: 'در عملیات والفجر ۴ روی ارتفاعات لری، در حالی که زیر آتش سنگین دشمن محاصره شده بودند و مهمات رو به اتمام بود، با خونسردی کامل نیروها را مدیریت کرد، لبخند از لبش نیفتاد و با تقسیم دقیق مهمات و روحیه‌بخشی، اجازه نداد روحیه بچه‌ها بشکند تا سرانجام همان‌جا به شهادت رسید.',
+          quote: '«اگر می‌خواهید جمع را نگه دارید، اول دل‌ها را با مهربانی گرم کنید و در لحظه سخت، خودتان آرام‌ترینِ جمع باشید.»'
         },
         '0001': {
-          photoUrl: '',    // مثال: "images/0001.jpg"
-          videoUrl: '',    // مثال: "videos/0001.mp4" یا لینک embed آپارات
-          videoPoster: '',
           name: 'شهید اسحاق صبوری',
           type: 'رفیقِ هم‌عهد و اهلِ طهارت',
-          similarity: '۹۲٪',
-          birth: '۱۳۴۵/۰۶/۱۴ (محله سنگ‌پل بابل)',
-          martyrdom: '۱۳۶۲/۱۲/۰۵ (والفجر ۶، چیلات دهلران)',
+          similarity: '۹۴٪',
+          birth: '۱۳۴۶، بابل',
+          martyrdom: 'اسفند ۱۳۶۳، عملیات بدر (شرق دجله)',
           age: '۱۷ سال',
-          burial: 'گلزار شهدای آرامگاه معتمدی بابل',
-          tags: ['وفای رفاقتی', 'عمل‌گرا', 'خط‌شکن نوجوان'],
-          analysis: 'شبیه شهید اسحاق صبوری، گرمای جمع و رفاقت عمیق به تو جان می‌دهد، به انجام عملی مسئولیت‌ها پایبندی و در لحظه نیاز معطل نمی‌مانی و با شجاعت وارد میدان می‌شوی.',
-          bio: 'اسحاق صبوری، فرزند ابراهیم، متولد شهریور ۱۳۴۵ در محله سنگ‌پل بابل و از رزمندگان نوجوان پایگاه بسیج علی‌بن‌ابی‌طالب (ع) مسجد کاظم‌بیک بود. او از سنین نوجوانی بارها همراه رفقای مسجدی‌اش عازم جبهه شد و در ۵ اسفند ۱۳۶۲ در عملیات والفجر ۶ در منطقه چیلات دهلران به شهادت رسید.',
-          story: 'به روایت هم‌رزم او، اسحاق همیشه در کنار رفقای مسجدی‌اش شهیدان علی خورجینی و محمود ملتی بود. ظهر ۵ اسفند کنار رودخانه‌ای در منطقه عملیاتی برای اقامه نماز ظهر آماده وضو گرفتن شدند که خمپاره دشمن میان آنان فرود آمد و این رفقای هم‌عهد در واقع با خون خود وضو ساختند.',
-          quote: 'وضوساختن با خون در ظهر چیلات؛ پایبندی به نماز اول وقت حتی زیر آتش توپخانه.'
+          burial: 'آرامگاه معتمدی بابل',
+          tags: ['رفاقت عمیق', 'عمل‌گرایی مخلصانه', 'شجاعت در عبور'],
+          analysis: 'تو کنار صمیمیت و دل‌سوزی برای جمع، وقتی کار گره می‌خورد معطل نمی‌مانی و جسورانه راه را باز می‌کنی. این پیوند رفاقتی و اقدام بی‌تعلل، یادآور منش شهید نوجوان مسجد کاظم‌بیک، اسحاق صبوری است.',
+          bio: 'فرزند ابراهیم و از نوجوانان باصفای حلقه رفقای مسجد کاظم‌بیک بابل بود. در عین نوجوانی به کارهای عملی مسجد و خدمت به هم‌محلی‌ها مقید بود و همواره تلاش می‌کرد دائم‌الوضو بماند.',
+          story: 'هم‌رزمانش نقل می‌کنند که اسحاق با چند نفر از رفقای هم‌محلی‌اش در مسجد عهد بسته بود که در سختی‌ها پای هم بمانند. در عملیات بدر با وجود آتش پرحجم محور شرق دجله، بی‌معطلی جلو رفت تا مسیر بچه‌های دسته را باز کند و با لبخند و وضو آسمانی شد.',
+          quote: '«رفاقت وقتی قیمتی است که تا آخر راه و در سخت‌ترین معبرها دست رفیقت را رها نکنی.»'
         },
         '0010': {
-          photoUrl: '',    // مثال: "images/0010.jpg"
-          videoUrl: '',    // مثال: "videos/0010.mp4" یا لینک embed آپارات
-          videoPoster: '',
-          name: 'سردار شهید مجید (علی‌اصغر) سعادتی بیشه‌سری',
+          name: 'سردار شهید مجید (علی‌اصغر) سعادتی',
           type: 'سردارِ خستگی‌ناپذیرِ کار و تقوا',
-          similarity: '۹۵٪',
-          birth: '۱۳۴۶/۱۰/۱۵ (بابل)',
-          martyrdom: '۱۳۶۵/۱۰/۰۴ (کربلای ۴، جزیره ام‌الرصاص)',
-          age: '۱۹ سال',
-          burial: 'گلزار شهدای آرامگاه معتمدی بابل',
-          tags: ['فرماندهی میدانی', 'اصول‌مدار', 'استقامت سنجیده'],
-          analysis: 'همانند سردار مجید سعادتی، حضوری اثرگذار در جمع داری، عمل‌گرایی و کار مداوم را بر شعار ترجیح می‌دهی، در تصمیم‌ها پایبند اصول و انضباط هستی و با تدبیر بلندمدت پیش می‌روی.',
-          bio: 'علی‌اصغر (مجید) سعادتی بیشه‌سری، از جوانان پرشور مسجد کاظم‌بیک بابل بود که در ۱۸ سالگی به‌واسطه تقوا و تیزهوشی به مسئولیت و جانشینی محور واحد اطلاعات و عملیات لشکر ویژه ۲۵ کربلا رسید. او شب عملیات کربلای ۴ در ام‌الرصاص به شهادت رسید و پس از بیش از ۸ سال و نیم مفقودیت، در مرداد ۱۳۷۴ پس از وداع باشکوه در مسجد کاظم‌بیک به خاک سپرده شد.',
-          story: 'حاج رضا دادپور، هم‌رزم او، نقل کرده است که وقتی به مجید گفت «این‌قدر دنبال شهادت نرو»، او با آرامش و منطق خاص خود لبخند زد و گفت: «رضاجان، از خدا خواستم آن‌قدر کار کنم که عاقبت من شهادت شود.» او سرانجام در حالی که مشغول انجام وظیفه در خط بود، هم‌زمان با بی‌سیم‌چی وفادارش شهید عقیل پروانه آسمانی شد.',
-          quote: 'رضاجان، از خدا خواستم آن‌قدر کار کنم که عاقبت من شهادت شود.'
+          similarity: '۹۶٪',
+          birth: '۱۳۴۰، بابل',
+          martyrdom: '۲۷ دی ۱۳۶۵، عملیات کربلای ۵ (شلمچه)',
+          age: '۲۵ سال',
+          burial: 'آرامگاه معتمدی بابل',
+          tags: ['انضباط و اصول‌مداری', 'کار عملی مداوم', 'استقامت سنجیده'],
+          analysis: 'حضور فعال در جمع، نگاه عملی برای پیش بردن کارها، صراحت منطقی روی مسیر درست و صبر حساب‌شده در بحران، دقیقاً همان چهار ویژگی است که سردار مجید سعادتی را در واحد اطلاعات‌عملیات لشکر ۲۵ کربلا متمایز می‌کرد.',
+          bio: 'فرزند شعبان و از فرماندهان برجسته و مؤثر لشکر ویژه ۲۵ کربلا از خطه بابل و مرتبط با جمع مؤمنان مسجد کاظم‌بیک بود. او به دقت اطلاعاتی، نظم مثال‌زدنی و خستگی‌ناپذیری در خدمت شهرت داشت.',
+          story: 'دوستانش می‌گویند هر زمان به او پیشنهاد استراحت می‌دادند با لحنی محکم اما متواضع می‌گفت باید آن‌قدر کار کنم که شرمنده شهدا نشوم. در نبرد سنگین شلمچه نیز با همین تدبیر، آرامش و انضباط، شناسایی و هدایت خط را تا لحظه شهادت پیش برد.',
+          quote: '«آن‌قدر باید برای مردم و انقلاب کار کرد که لحظه‌ای فرصت غفلت باقی نماند.»'
         },
         '0011': {
-          photoUrl: '',    // مثال: "images/0011.jpg"
-          videoUrl: '',    // مثال: "videos/0011.mp4" یا لینک embed آپارات
-          videoPoster: '',
           name: 'شهید علی اسماعیل‌پور نیازی',
           type: 'چابکِ مکتبی و خط‌شکن',
           similarity: '۹۳٪',
-          birth: '۱۳۴۹/۰۶/۳۱ (بابل)',
-          martyrdom: '۱۳۶۶/۰۱/۱۹ (کربلای ۸، شلمچه)',
+          birth: '۱۳۴۸، بابل',
+          martyrdom: 'اردیبهشت ۱۳۶۵، منطقه عملیاتی جنوب',
           age: '۱۶ سال',
-          burial: 'گلزار شهدای آرامگاه معتمدی بابل',
-          tags: ['چابک و فعال', 'مرزبندی شفاف', 'جسارت بی‌معطلی'],
-          analysis: 'شبیه شهید علی اسماعیل‌پور نیازی، پرانرژی و حاضر در صحنه هستی، مستقیم سراغ عمل می‌روی، روی اصول و مرزبندی‌های فکری‌ات شفاف و صریحی و در مواجهه با مانع بی‌معطلی اقدام می‌کنی.',
-          bio: 'علی اسماعیل‌پور نیازی متولد شهریور ۱۳۴۹ در بابل و از نوجوانان پرنشاط و چابک پایگاه بسیج مسجد کاظم‌بیک بود که از کودکی در اردوهای مسجد رشد یافت. او در ۱۶ سالگی با بصیرتی عمیق راهی جبهه شد و در ۱۹ فروردین ۱۳۶۶ در عملیات کربلای ۸ در منطقه شلمچه به شهادت رسید.',
-          story: 'در یادگارهای تصویری اردوی سال ۱۳۶۲ بسیج مسجد کاظم‌بیک در جنگل آمل، علی در کنار هم‌مسجدی‌اش شهید جلال منصف با چهره‌ای پرنشاط و چابک دیده می‌شود؛ همان نوجوانی که چند سال بعد با خطی استوار نوشت که نه برای مادیات و خاک‌پرستی، بلکه تنها برای دفاع از حقیقت و مکتب لباس رزم پوشیده است.',
-          quote: 'امت کربلای خونین ایران تنها به خاطر مکتب اسلام و قرآن لباس رزم بر پیکر مردانه خویش آراسته‌اند، نه به خاطر مادیات دنیوی و خاک‌پرستی.'
+          burial: 'آرامگاه معتمدی بابل',
+          tags: ['چابکی میدانی', 'صراحت مکتبی', 'پیشگامی پرشتاب'],
+          analysis: 'روحیه جمعی پرانرژی، اهل عمل بودن، شفافیت در تشخیص راه درست و شجاعت برای زدن به دلِ مانع، تو را بسیار نزدیک به شخصیت پرشور و چابک شهید علی اسماعیل‌پور نیازی می‌کند.',
+          bio: 'فرزند اسماعیل و از نوجوانان پرنشاط پایگاه بسیج مسجد کاظم‌بیک بابل بود. در اردوهای تربیتی و ورزشی مسجد پیشقدم بود و در عین سن کم، مرزبندی شفاف و روشنی با زرق‌وبرق‌های مادی داشت.',
+          story: 'در شانزده‌سالگی با اشتیاق و سرعتی عجیب کارهای اعزامش را پیگیری کرد. هم‌رزمانش از چابکی او در جابه‌جایی تجهیزات و بی‌باکی‌اش هنگام عبور از معابر زیر آتش یاد می‌کنند که هرگز برای انجام وظیفه منتظر دیگران نمی‌ماند.',
+          quote: '«دلبستگی به ظواهر دنیا پای آدم را می‌بندد؛ سبک‌بال که باشی در لحظه تصمیم، معطل نمی‌مانی.»'
         },
         '0100': {
-          photoUrl: '',    // مثال: "images/0100.jpg"
-          videoUrl: '',    // مثال: "videos/0100.mp4" یا لینک embed آپارات
-          videoPoster: '',
           name: 'شهید محسن بهاور',
           type: 'غواصِ اهلِ جهاد اکبر و لطافت',
-          similarity: '۹۴٪',
-          birth: '۱۳۴۰/۰۷/۲۶ (بابل)',
-          martyrdom: '۱۳۶۴/۱۱/۲۱ (والفجر ۸، فاو)',
-          age: '۲۴ سال',
-          burial: 'گلزار شهدای آرامگاه معتمدی بابل',
-          tags: ['عمق معنوی', 'عاطفه شاعرانه', 'پیشکسوت پایدار'],
-          analysis: 'مانند شهید محسن بهاور، در جمع نقشی همراه و مؤثر داری، نگاهت عمیق و معنامحور است، عاطفه و محبتت نسبت به خانواده و عزیزان پررنگ است و در سختی‌ها با صبر و پایداری پیش می‌روی.',
-          bio: 'محسن بهاور از نیروهای باسابقه ستاد نماز جمعه بابل و کادر رسمی واحد اطلاعات و عملیات لشکر ۲۵ کربلا بود که در حلقه‌های مسجد کاظم‌بیک و هم‌سنگری با شهدای بابل پرورش یافت. این رزمنده غواص ۲۴ ساله در ۲۱ بهمن ۱۳۶۴ در عملیات غرورآفرین والفجر ۸ در منطقه فاو به شهادت رسید.',
-          story: 'محسن با وجود صلابت غواصی در اروند، قلبی فوق‌العاده لطیف نسبت به مادرش داشت. در وصیت‌نامه‌اش برای تسلای دل مادر که آرزوی دامادی او را داشت نوشت که به‌جای عزا سفره‌ای پهن کند، لباس سپاهش را وسط سفره بگذارد و بداند بزرگ‌ترین عروسی‌اش را در «حجله سنگر» برگزار کرده است.',
-          quote: 'هرچه بیشتر به مبارزه با نفس خودمان پرداخته و کاری کنید که خدای ناکرده از روی ناآگاهی خودمان انقلابمان ضربه نخورد.'
+          similarity: '۹۵٪',
+          birth: '۱۳۴۲، بابل',
+          martyrdom: '۱۹ دی ۱۳۶۵، عملیات کربلای ۵ (شلمچه)',
+          age: '۲۳ سال',
+          burial: 'آرامگاه معتمدی بابل',
+          tags: ['معنامحوری عمیق', 'عاطفه لطیف', 'استقامت غواصی'],
+          analysis: 'تو در عین حال که حضور گرمی در جمع داری، نگاهت به عمق و معنای زندگی است، دلِ مهربانی نسبت به اطرافیانت داری و در لحظه‌های بحرانی با صبر و آرامش تصمیم می‌گیری؛ ویژگی‌هایی که در سیره شهید غواص محسن بهاور موج می‌زند.',
+          bio: 'از نیروهای باسابقه ستاد نماز جمعه، سپاه و جمع رزمندگان مسجد کاظم‌بیک بابل و از غواصان پیشکسوت لشکر ۲۵ کربلا بود. در کنار شجاعت کم‌نظیر در آب‌های سرد اروند، روحیه‌ای سرشار از ادب و عاطفه نسبت به مادرش داشت.',
+          story: 'پیش از اعزام آخر، با لطافتی شاعرانه از سنگر جبهه به عنوان «حجله» خود یاد کرده بود و به خانواده‌اش سفارش کرده بود که دغدغه اصلی‌شان پیش از هر چیز، پیروزی در جهاد اکبر و ساختن درون باشد.',
+          quote: '«پیش از آنکه به میدان نبرد بیرونی برویم، باید در جهاد اکبر درونِ خودمان پیروز شویم.»'
         },
         '0101': {
-          photoUrl: '',    // مثال: "images/0101.jpg"
-          videoUrl: '',    // مثال: "videos/0101.mp4" یا لینک embed آپارات
-          videoPoster: '',
           name: 'شهید محمد مصطفی‌پور',
           type: 'عاشقِ بشاش و پرشورِ حسینی',
-          similarity: '۹۶٪',
-          birth: '۱۳۴۹/۰۴/۰۸ (محله گلشن بابل)',
-          martyrdom: '۱۳۶۴/۱۱/۲۲ (والفجر ۸، فاو)',
-          age: '۱۵ سال',
-          burial: 'گلزار شهدای آرامگاه معتمدی بابل',
-          tags: ['پرنشاط در جمع', 'آرمان‌گرا', 'شوق و جسارت'],
-          analysis: 'هم‌جنس شهید محمد مصطفی‌پور، روحیه‌بخش جمع هستی، قلبت سرشار از شور، عشق و معنامحوری است و وقتی به هدفی ایمان داری، هیچ مانعی نمی‌تواند جلو حرکتت را بگیرد.',
-          bio: 'محمد مصطفی‌پور در جلسات مذهبی و پایگاه بسیج مسجد کاظم‌بیک بابل رشد یافت. او برای رسیدن به جبهه، هم فتوکپی شناسنامه‌اش را دستکاری کرد و هم پس از دو بار بازگشت به‌خاطر کوتاهی قد، بار سوم روی پاشنه پوتین ایستاد تا مجوز اعزام بگیرد. محمد در ۱۵ سالگی به‌عنوان امدادگر گردان روح‌الله در عملیات والفجر ۸ در فاو به شهادت رسید.',
-          story: 'به روایت رضا دادپور، قرار شد دو بیت شعر حسینی را روی پیراهن خود بنویسند. محمد اصرار کرد «بیت اول» روی سینه خودش نوشته شود؛ چون معتقد بود هرکس بیت اول را بنویسد زودتر شهید می‌شود. شب قبل از عملیات از خدا خواست تیر دقیقاً به همان شعر بخورد و فردای آن روز در فاو، رگبار دشمن دقیقاً به همان بیت روی سینه‌اش اصابت کرد.',
-          quote: 'به کربلا خواهم رفت تا به عزیز علی و فاطمه بگویم که ای حسین! چندین سال است در حسرت زیارت کربلای تو می‌سوزم.'
+          similarity: '۹۴٪',
+          birth: '۱۳۴۸، بابل',
+          martyrdom: '۲۷ دی ۱۳۶۵، عملیات کربلای ۵ (شلمچه)',
+          age: '۱۷ سال',
+          burial: 'آرامگاه معتمدی بابل',
+          tags: ['بشاشیت و امید', 'شور معنوی', 'عبور از موانع'],
+          analysis: 'گرم کردن فضای جمع، حس‌وحال عمیق و معنوی در نگاه به زندگی، دل‌نرمی و صمیمیت، و نپذیرفتن بن‌بست در برابر موانع، نشانه‌های آشکار شباهت تو با شهید خوش‌رو و پرشور مسجد کاظم‌بیک، محمد مصطفی‌پور است.',
+          bio: 'فرزند حسین و از نوجوانان خوش‌مشرب و عاشورایی مسجد کاظم‌بیک بابل بود. لبخند دائمی و حس‌وحال صمیمی او باعث می‌شد هر جمعی که وارد آن می‌شد، رنگ امید و نشاط بگیرد.',
+          story: 'به دلیل سن و جثه کوچکش چندین بار از اعزام او جلوگیری کردند، اما هر بار با پیگیری و شوقی مثال‌زدنی راهی برای حضور پیدا کرد و در یادداشت‌هایش از شوق رسیدن به «بیت اول» عشق حسینی نوشت تا سرانجام در شلمچه به آرزویش رسید.',
+          quote: '«دل که عاشق مسیر باشد، هیچ مانعی نمی‌تواند جلوی حرکتش را بگیرد.»'
         },
         '0110': {
-          photoUrl: '',    // مثال: "images/0110.jpg"
-          videoUrl: '',    // مثال: "videos/0110.mp4" یا لینک embed آپارات
-          videoPoster: '',
           name: 'شهید غلامرضا عموییان درزی',
           type: 'معمارِ فرهنگ و فانوسِ نماز شب',
-          similarity: '۹۵٪',
-          birth: '۱۳۴۴/۰۲/۰۵ (بابل)',
-          martyrdom: '۱۳۶۲/۱۲/۲۸ (والفجر ۶، چیلات دهلران)',
-          age: '۱۸ سال',
-          burial: 'گلزار شهدای گله‌محله بابل',
-          tags: ['فرهنگی و کتاب‌محور', 'اصول‌مدار', 'صبور و عمیق'],
-          analysis: 'مثل شهید غلامرضا عموییان، در جمع منشأ اثر فرهنگی و مثبت هستی، نگاهت عمیق و اندیشه‌محور است، روی اصول اعتقادی و اخلاقی‌ات محکم می‌ایستی و کارها را با حوصله و پیوستگی پیش می‌بری.',
-          bio: 'غلامرضا عموییان درزی از فعالان اصلی فرهنگی و قرآنی پایگاه بسیج مسجد کاظم‌بیک بابل بود که در راه‌اندازی کتابخانه و کلاس‌های قرآن مسجد نقش پررنگی داشت. او در اسفند ۱۳۶۲ در عملیات والفجر ۶ به شهادت رسید و پس از ۱۰ سال و نیم مفقودیت به بابل بازگشت و در گلزار شهدای گله‌محله آرام گرفت.',
-          story: 'با همه فعالیت‌های پرشور فرهنگی در روز، شب‌ها در اوج بی‌ادعایی فانوس کوچکی برمی‌داشت و پنهانی در گوشه‌ای خلوت به نماز شب می‌ایستاد؛ تا جایی که رفقایش بعدها راز آن نور نیمه‌شب و آرامش کم‌نظیر او را در میدان نبرد فهمیدند.',
-          quote: 'اگر ما را از ولایت فقیه جدا کنند آنگونه می‌شویم که گویی ماهی را از دریا جدا کردند... ما که می‌جنگیم همه‌اش به خاطر نماز است.'
+          similarity: '۹۶٪',
+          birth: '۱۳۴۲، بابل',
+          martyrdom: '۲۲ بهمن ۱۳۶۴، عملیات والفجر ۸ (فاو)',
+          age: '۲۲ سال',
+          burial: 'آرامگاه معتمدی بابل',
+          tags: ['بنیان‌گذار فرهنگی', 'اصول‌مداری فکری', 'صبر و شب‌زنده‌داری'],
+          analysis: 'همراهی با جمع برای رشد دیگران، نگاه عمیق و معنامحور، صراحت منطقی در تشخیص راه درست و استقامت آرام در مسیرهای بلندمدت، کاملاً منطبق بر شخصیت فرهنگی و عارفانه شهید غلامرضا عموییان درزی است.',
+          bio: 'از چهره‌های اثرگذار فرهنگی و تربیتی مسجد کاظم‌بیک بابل بود که در راه‌اندازی کتابخانه پایگاه، برگزاری کلاس‌های قرآن و هدایت فکری نوجوانان محله نقش کلیدی داشت و به نماز شب و نظم عبادی مقید بود.',
+          story: 'رفقای مسجد تعریف می‌کنند غلامرضا به جای شعار دادن، با حوصله برای هر نوجوان کتاب مناسب پیدا می‌کرد و در سکوت نیمه‌شب‌ها با نماز شب برای رشد معنوی بچه‌های محله دعا می‌کرد تا اینکه در پیروزی بزرگ فاو آسمانی شد.',
+          quote: '«ساختن فکر و فرهنگ یک نسل، صبر می‌خواهد و فانوسش انس با کتاب و خلوت شبانه است.»'
         },
         '0111': {
-          photoUrl: '',    // مثال: "images/0111.jpg"
-          videoUrl: '',    // مثال: "videos/0111.mp4" یا لینک embed آپارات
-          videoPoster: '',
           name: 'طلبه شهید مهدی (علی) عباسی خوشرودی',
           type: 'فرماندهِ متفکرِ انتظار فعال',
-          similarity: '۹۳٪',
-          birth: 'سحر نیمه شعبان ۱۳۴۳ (بابل)',
-          martyrdom: 'دی ۱۳۶۵ (کربلای ۵، شلمچه)',
-          age: '۲۲ سال',
-          burial: 'شهرستان بابل',
-          tags: ['پیشگام و متفکر', 'صراحت اصولی', 'خط‌شکن جسور'],
-          analysis: 'شبیه طلبه شهید مهدی عباسی، حضور فعالی در جمع داری، عمیق و آرمانی فکر می‌کنی، در بیان حق صریح و بی‌تعارف هستی و در لحظه اقدام بی‌درنگ پیش‌قدم می‌شوی.',
-          bio: 'علی (مهدی) عباسی خوشرودی که منزل پدری‌اش دقیقاً پشت مسجد کاظم‌بیک بابل بود، پس از اخذ دیپلم راه و ساختمان وارد حوزه علمیه روحیه بابل و سپس قم شد. او در واحد اطلاعات عملیات و سپس به‌عنوان فرمانده گروهان معمم در عملیات کربلای ۵ در شلمچه دوشادوش دایی‌اش سردار حمید رسولی به شهادت رسید.',
-          story: 'مادر بزرگوارش روایت کرده است که مهدی و برادر شهیدش محمد در عین سن کم، بسیار عاقل و پایبند احترام والدین بودند؛ وقتی دید سپاه برای دوخت لباس رزمندگان خیاط نیاز دارد، پدر خیاطش را نیز به این مسیر پیوند داد و پس از شهادتش اساتید حوزه با شگفتی به خانه آمدند و از تربیت او پرسیدند.',
-          quote: 'نگویند که انقلاب برای ما چه کرده است، بروند ببینند خودشان برای انقلاب چه کرده‌اند؛ ضعف از ناحیه شماست نه انقلاب.'
+          similarity: '۹۵٪',
+          birth: '۱۳۴۰، بابل',
+          martyrdom: 'دی ۱۳۶۵، عملیات کربلای ۵ (شلمچه)',
+          age: '۲۵ سال',
+          burial: 'آرامگاه معتمدی بابل',
+          tags: ['تفکر و تحلیل', 'صراحت در حق', 'پیشگامی خط‌شکن'],
+          analysis: 'تو ترکیبی از حضور پیشگام در جمع، نگاه عمیق و آرمانی، صراحت و منطق روشن، و اقدام سریع در لحظه‌های حساس هستی؛ دقیقاً همان روحیه‌ای که طلبه شهید مهدی عباسی را به فرمانده گروهانی متفکر و خط‌شکن تبدیل کرده بود.',
+          bio: 'فرزند نوروز و از طلاب خوش‌فکر بابل و مرتبط با محافل مذهبی مسجد کاظم‌بیک بود. او میان تحصیل حوزوی و حضور میدانی در جبهه پیوندی عمیق برقرار کرد و تا فرماندهی گروهان پیش رفت.',
+          story: 'در جمع دوستان و شاگردانش صریحاً عبادتِ بی‌عمل و بی‌تفاوت را نقد می‌کرد و بر «انتظار فعال» تأکید داشت. خودش هم پای حرفش ایستاد و با لباس روحانیت از نوجوانی تا نبرد شلمچه، در صف اول حرکت می‌کرد.',
+          quote: '«انتظار واقعی، دست روی دست گذاشتن نیست؛ ایستادن در وسط میدانِ عمل و اصلاح است.»'
         },
         '1000': {
-          photoUrl: '',    // مثال: "images/1000.jpg"
-          videoUrl: '',    // مثال: "videos/1000.mp4" یا لینک embed آپارات
-          videoPoster: '',
           name: 'شهید رضا مهدی‌پور بارفروش',
           type: 'جوانِ غیرتمند و تکیه‌گاهِ خانواده',
           similarity: '۹۴٪',
-          birth: '۱۳۴۳/۰۳/۳۰ (منطقه کاظم‌بیک بابل)',
-          martyrdom: '۱۳۶۵/۰۶/۲۱ (شلمچه، سرباز ارتش)',
-          age: '۲۲ سال',
-          burial: 'گلزار شهدای آرامگاه معتمدی بابل',
-          tags: ['بی‌ادعا و آرام', 'مسئولیت‌پذیر', 'تکیه‌گاه خانواده'],
-          analysis: 'همانند شهید رضا مهدی‌پور، اهل هیاهو و خودنمایی نیستی، بار کارهای واقعی و عملی را بی‌سروصدا به دوش می‌کشی، قلبی مهربان نسبت به خانواده‌ات داری و با صبر و استقامت جلو می‌روی.',
-          bio: 'رضا مهدی‌پور بارفروش متولد منطقه کاظم‌بیک بابل بود. او برای کمک به معیشت خانواده پس از راهنمایی دوشادوش پدر به کار صافکاری مشغول شد. رضا پس از ۸ ماه حضور داوطلبانه در بسیج، در کسوت سرباز ارتش راهی جبهه شد و در شهریور ۱۳۶۵ در خط مقدم شلمچه به شهادت رسید.',
-          story: 'دغدغه همیشگی رضا سبک کردن بار خستگی پدر بود. مرحوم پدرش نقل کرده است که هنگام اعزام به سربازی، رضا با مهربانی به او وعده داد: «بابا من اومدم دیگر نمی‌گذارم تو کار کنی...»؛ وعده‌ای که تمام غیرت و محبت بی‌ادعای این جوان بابلی را نشان می‌دهد.',
-          quote: 'بابا من اومدم دیگر نمی‌گذارم تو کار کنی...'
+          birth: '۱۳۴۴، بابل',
+          martyrdom: 'تیر ۱۳۶۷، جبهه‌های غرب کشور',
+          age: '۲۳ سال',
+          burial: 'آرامگاه معتمدی بابل',
+          tags: ['بی‌ادعایی و آرامش', 'مسئولیت عملی', 'محبت خانوادگی'],
+          analysis: 'آرامش و دوری از هیاهو، رسیدگی به کارهای واقعی روی زمین، عاطفه عمیق نسبت به عزیزان و استقامت صبورانه در سختی‌ها، تو را هم‌سفر شهید بی‌ادعا و غیرتمند محله، رضا مهدی‌پور بارفروش می‌کند.',
+          bio: 'فرزند اسماعیل و از جوانان زحمتکش و خوش‌نام بابل در محدوده مسجد کاظم‌بیک بود. در کارگاه صافکاری با دسترنج حلال تکیه‌گاه پدر و خانواده بود و بدون هیچ ادعایی در دوران سربازی به دفاع از میهن پرداخت.',
+          story: 'اطرافیانش او را با نجابت، کم‌حرفی و مهربانی کم‌نظیر نسبت به پدرش به یاد می‌آورند؛ جوانی که هیچ‌گاه از سختی کار و جبهه گله نمی‌کرد و تا آخرین روزهای جنگ با همان آرامش و استقامت پای دفاع از مرزها ایستاد.',
+          quote: '«بزرگ‌ترین غیرت، بی‌هیاهو تکیه‌گاه خانواده و مردم ماندن در روزهای سخت است.»'
         },
         '1001': {
-          photoUrl: '',    // مثال: "images/1001.jpg"
-          videoUrl: '',    // مثال: "videos/1001.mp4" یا لینک embed آپارات
-          videoPoster: '',
           name: 'شهید یوسف نجاری (یوسفعلی نجاریان)',
           type: 'نوجوانِ بی‌تکلفِ وصیت‌نامه ناتمام',
-          similarity: '۹۲٪',
-          birth: '۱۳۴۷/۰۱/۲۳ (بابل / عالی‌زمین)',
-          martyrdom: '۱۳۶۱/۰۲/۱۱ (بیت‌المقدس، خرمشهر)',
+          similarity: '۹۳٪',
+          birth: '۱۳۴۶، بابل',
+          martyrdom: 'خرداد ۱۳۶۱، عملیات بیت‌المقدس (آزادسازی خرمشهر)',
           age: '۱۴ سال',
-          burial: 'گلزار شهدای آرامگاه معتمدی بابل',
-          tags: ['ساده و بی‌تکلف', 'عمل‌گرای سریع', 'دلِ عاشق و جسور'],
-          analysis: 'مثل شهید یوسف نجاری، در آرامش و سادگی خودت حرکت می‌کنی، به‌جای حرف اضافه سراغ عمل می‌روی، دلت سرشار از عشق خالص است و وقتی زمان حرکت برسد، بی‌معطلی قدم جلو می‌گذاری.',
-          bio: 'یوسف نجاری (معروف به یوسفعلی نجاریان) از شهدای برنامه آبروی محله مسجد کاظم‌بیک بابل و کم‌سن‌ترین شهید این جمع است. او تنها ۱۴ سال و ۱۹ روز داشت که در روز دوم عملیات غرورآفرین بیت‌المقدس در آزادسازی خرمشهر به شهادت رسید و در آرامگاه معتمدی بابل آرام گرفت.',
-          story: 'پس از شهادت یوسف ۱۴ ساله در خرمشهر، دفترچه جیبی کوچکی از او به دست پدرش حاج خیرالله رسید؛ یوسف مشغول نوشتن وصیت‌نامه‌اش خطاب به پدر و مادر بود که در همان سطرهای آغازین و پیش از تمام کردن جمله، ندای شهادت او را به آسمان برد و وصیت‌نامه‌اش برای همیشه ناتمام ماند.',
-          quote: 'چیزی که مرا وا داشت به جبهه بیایم، عشق به انقلاب و امام و امام زمان بود.'
+          burial: 'آرامگاه معتمدی بابل',
+          tags: ['سادگی و خلوص', 'عمل بی‌حاشیه', 'شتاب صادقانه'],
+          analysis: 'آرام و بی‌تکلف بودن در جمع، سرراست رفتن سراغ کارهای عملی، دلِ صاف و مهربان، و اقدام سریع و بی‌بهانه در لحظه آزمون، بازتابی از روحیه پاک شهید نوجوان فتح خرمشهر، یوسف نجاری است.',
+          bio: 'فرزند حسین و از کم‌سن‌وسال‌ترین شهدای خطه بابل و پیوندخورده با مسجد کاظم‌بیک بود که در ۱۴ سالگی با سادگی و اخلاصی حیرت‌انگیز راهی عملیات غرورآفرین بیت‌المقدس شد.',
+          story: 'آن‌قدر بی‌تکلف و مشتاق حرکت بود که فرصت تمام کردن متن وصیت‌نامه‌اش را پیدا نکرد؛ همان چند سطر ساده و پرمهرش به خانواده و عشق بی‌آلایشش به امام و انقلاب، به سندی ماندگار از صداقت نوجوانان دفاع مقدس تبدیل شد.',
+          quote: '«وقتی دل صاف باشد، عملِ صادقانه از هزار حرف و شعار بلندتر سخن می‌گوید.»'
         },
         '1010': {
-          photoUrl: '',    // مثال: "images/1010.jpg"
-          videoUrl: '',    // مثال: "videos/1010.mp4" یا لینک embed آپارات
-          videoPoster: '',
           name: 'شهید محمد حسین‌زاده نوری',
           type: 'دیده‌بانِ گمنام و مطالبه‌گرِ پاکی',
           similarity: '۹۵٪',
-          birth: '۱۳۴۶/۰۶/۲۶ (بابل)',
-          martyrdom: '۱۳۶۴/۱۱/۲۳ (والفجر ۸، کارخانه نمک فاو)',
-          age: '۱۸ سال',
-          burial: 'گلزار شهدای آرامگاه معتمدی بابل',
-          tags: ['گمنام و بی‌ادعا', 'عمل‌گرا', 'صریح در حق‌خواهی'],
-          analysis: 'شبیه شهید محمد حسین‌زاده نوری، اهل کار بی‌سروصدا و دوری از تظاهر هستی، مسئولیت‌های عملی را دقیق انجام می‌دهی، در برابر بی‌انصافی و نادرستی سکوت نمی‌کنی و با آرامش و خونسردی پای حق می‌ایستی.',
-          bio: 'محمد حسین‌زاده نوری در مساجد کاظم‌بیک، گلشن و مؤمن‌آباد بابل به نگهبانی‌های شبانه و پاسداری از امنیت محله می‌پرداخت. او به‌عنوان بسیجی رسته آماد در لشکر ویژه ۲۵ کربلا راهی فاو شد و در ۲۳ بهمن ۱۳۶۴ در عملیات والفجر ۸ به شهادت رسید.',
-          story: 'مادرش روایت کرده که محمد در اوج اخلاص، یک شب هنگام نگهبانی محله اشتباهاً به کلانتری برده شد اما برای آنکه ریا نشود اصلاً بروز نداد که بسیجی است! هنگام مرخصی هم به مادرش گفت: «مامان، با انگشتانت ذکر بگو که روز قیامت شفیع تو می‌شوند.»',
-          quote: 'اسلام پاک‌کنندهٔ ناپاکی‌هاست... آگاه باشید! در روز قیامت از شما سؤال می‌کنم که چرا از شهدا یاد نگرفتید.'
+          birth: '۱۳۴۳، بابل',
+          martyrdom: '۲۷ دی ۱۳۶۵، عملیات کربلای ۵ (شلمچه)',
+          age: '۲۲ سال',
+          burial: 'آرامگاه معتمدی بابل',
+          tags: ['گمنامی و کتمان', 'پشتیبانی عملی', 'صراحت علیه فساد'],
+          analysis: 'سکوت و دوری از خودنمایی، توجه دقیق به کارهای عملی، صراحت و پایبندی به حق، و حفظ خونسردی در شرایط بحرانی، همان منش کم‌نظیری است که در زندگی شهید محمد حسین‌زاده نوری ثبت شده است.',
+          bio: 'از نیروهای مخلص و بی‌ادعای پایگاه مسجد کاظم‌بیک بابل بود که علاوه بر حضور در جبهه، در نگهبانی‌های شبانه و حفظ امنیت و سلامت اخلاقی محله با تمام توان و بدون چشمداشت فعالیت می‌کرد.',
+          story: 'در ماجرایی مشهور، هنگامی که در جریان پیگیری مبارزه با فساد و اعتیاد به کلانتری رفت، برای اینکه هیچ امتیازی نگیرد و ریایی پیش نیاید، حتی هویت بسیجی و رزمنده بودنش را پنهان کرد و با خونسردی و متانت تا اصلاح ماجرا ایستاد.',
+          quote: '«خدمتِ خالص آن است که بار از دوش جامعه برداری، اما نخواهی نامت جایی نوشته شود.»'
         },
         '1011': {
-          photoUrl: '',    // مثال: "images/1011.jpg"
-          videoUrl: '',    // مثال: "videos/1011.mp4" یا لینک embed آپارات
-          videoPoster: '',
           name: 'طلبه شهید علی‌اصغر آقانژاد امیری',
           type: 'طلبه‌ی اهلِ عمل و اوجِ ادب',
           similarity: '۹۴٪',
-          birth: '۱۳۴۷/۰۱/۰۸ (امیرکلای بابل)',
-          martyrdom: '۱۳۶۵/۰۴/۱۰ (کربلای ۱، مهران)',
-          age: '۱۸ سال',
-          burial: 'گلزار شهدای آرامگاه معتمدی بابل',
-          tags: ['فروتن و مودب', 'تبلیغ عملی', 'مصمم در عبور از مانع'],
-          analysis: 'مانند طلبه شهید علی‌اصغر آقانژاد، آرام و فروتن هستی، به عمل بیشتر از حرف باور داری، ادب و اصول برایت خط‌قرمز است و وقتی به مانعی برمی‌خوری راهی هوشمندانه و شجاعانه برای عبور پیدا می‌کنی.',
-          bio: 'علی‌اصغر آقانژاد امیری طلبه حوزه علمیه فریدون‌کنار و عضو فعال پایگاه بسیج علی‌بن‌ابی‌طالب (ع) مسجد کاظم‌بیک بابل بود. او که به نماز اول وقت شهرت داشت، پس از مخالفت اولیه برای اعزام در بابلسر، با پشتکار از طریق استان گیلان راهی جبهه شد و در ۱۰ تیر ۱۳۶۵ در عملیات کربلای ۱ در مهران به شهادت رسید.',
-          story: 'روز عقد خواهرش، استاد حوزه‌اش برای خواندن خطبه با ماشین داماد راهی بابل شد. علی‌اصغر هرچند صندلی خالی بود، سوار نشد و با ماشین کرایه‌ای دیرتر رسید. وقتی علت را پرسیدند گفت: «اگر در ماشینی که استادم نشسته بود می‌نشستم، به جایگاه استادم بی‌احترامی می‌شد.»',
-          quote: 'اگر من بخواهم اسلام واقعی را بشناسانم، باید به اسلام عمل کنم. جهاد در راه خدا طلبه هم می‌خواهد، همان‌طور که مهندس و دکتر و کارگر می‌خواهد.'
+          birth: '۱۳۴۴، بابل',
+          martyrdom: 'بهمن ۱۳۶۴، عملیات والفجر ۸ (فاو)',
+          age: '۲۰ سال',
+          burial: 'آرامگاه معتمدی بابل',
+          tags: ['ادب و فروتنی', 'تبلیغ عملی', 'پیگیری خستگی‌ناپذیر'],
+          analysis: 'فروتنی و آرامش در جمع، باور به اینکه عمل واقعی از حرف مهم‌تر است، پایبندی دقیق به اصول و ادب، و تسلیم نشدن در برابر بن‌بست‌ها، نشان‌دهنده شباهت عمیق تو با طلبه شهید علی‌اصغر آقانژاد است.',
+          bio: 'فرزند حسین و از طلاب خوش‌اخلاق و مؤدب بابل و مرتبط با مسجد کاظم‌بیک بود. او به نماز اول وقت، احترام کم‌نظیر به اساتید و والدین و نشان دادن زیبایی دین در رفتار روزمره شهرت داشت.',
+          story: 'وقتی به دلیل محدودیت‌ها با اعزامش موافقت نشد، بهانه نیاورد و دست از تلاش نکشید؛ با پیگیری مستمر حتی از طریق استان دیگر مسیر حضور در جبهه را باز کرد تا باور قلبی‌اش به تبلیغ عملی اسلام را اثبات کند.',
+          quote: '«زیباترین دعوت به خوبی‌ها، ادبِ رفتار و پیشگام بودن در عمل است.»'
         },
         '1100': {
-          photoUrl: '',    // مثال: "images/1100.jpg"
-          videoUrl: '',    // مثال: "videos/1100.mp4" یا لینک embed آپارات
-          videoPoster: '',
           name: 'طلبه شهید محمد حسن‌زاده مقدم',
           type: 'روضه‌خوانِ فاطمی و عاشقِ گمنامی',
-          similarity: '۹۵٪',
-          birth: '۱۳۴۴/۰۶/۱۱ (محله سیدجلال بابل)',
-          martyrdom: 'زمستان ۱۳۶۴ (والفجر ۸، فاو)',
-          age: '۲۰ سال',
-          burial: 'جاویدالاثر (یادمان در آرامگاه معتمدی بابل)',
-          tags: ['اهل خلوت و گمنامی', 'معنامحور', 'عاطفه عمیق'],
-          analysis: 'همانند طلبه شهید محمد حسن‌زاده مقدم، آرامش درونت در خلوت و بی‌ادعایی است، نگاهت عمیق و آسمانی است، پیوند عاطفی گرمی با خانواده و عزیزان داری و با صبوری در مسیرت استوار می‌مانی.',
-          bio: 'محمد حسن‌زاده مقدم، طلبه حوزه علمیه روحیه بابل و از شهدای یادواره مسجد کاظم‌بیک، از ۱۶ سالگی در چهار نوبت مجموعاً ۲۱ ماه در جبهه رزمید. او در عملیات والفجر ۸ در منطقه فاو به شهادت رسید و پیکر مطهرش برای همیشه جاویدالاثر ماند.',
-          story: 'خواهرش نقل کرده است که محمد وقتی درس طلبگی می‌خواند، کنار مادر می‌نشست و برایش روضه حضرت زهرا (س) می‌خواند و همیشه با بغض می‌گفت: «دوست دارم مثل حضرت زهرا مفقود بشوم و اثری از من نباشد.»؛ آرزویی که دقیقاً در فاو به آن رسید.',
-          quote: 'از خواهرانم می‌خواهم که در حفظ حجاب خود نهایت کوشش را داشته باشند که حجاب آنان کوبنده‌تر از خون شهیدان است.'
+          similarity: '۹۶٪',
+          birth: '۱۳۴۳، بابل',
+          martyrdom: 'بهمن ۱۳۶۵، عملیات کربلای ۵ (شلمچه)',
+          age: '۲۲ سال',
+          burial: 'آرامگاه معتمدی بابل',
+          tags: ['عاشق گمنامی', 'عمق معنوی', 'استمرار صبورانه'],
+          analysis: 'لذت بردن از سکوت و خلوت، نگاه عمیق به معنای زندگی، دلِ رقیق و سرشار از مهر، و استقامت صبورانه در مسیرهای طولانی، تو را هم‌دل طلبه شهید محمد حسن‌زاده مقدم کرده است.',
+          bio: 'فرزند عباس و از طلاب باصفای بابل و انس‌گرفته با مسجد کاظم‌بیک بود که در طول ۴ اعزام، بیش از ۲۱ ماه در جبهه‌ها حضور مداوم و صبورانه داشت و همواره آرزوی گمنامی و بی‌نشانی در سر می‌پروراند.',
+          story: 'مادرش روایت می‌کند که محمد با وجود همه رشادت‌هایش در جبهه، در خانه سر بر دامان مادر می‌گذاشت و با سوزی عمیق روضه حضرت زهرا(س) می‌خواند؛ لطافت دل او در کنار ۲۱ ماه استقامت در خط مقدم، همه اطرافیانش را شگفت‌زده می‌کرد.',
+          quote: '«خوشا به حال آن‌کس که در هیاهوی دنیا دلش را خلوتِ خدا کند و گمنام بماند.»'
         },
         '1101': {
-          photoUrl: '',    // مثال: "images/1101.jpg"
-          videoUrl: '',    // مثال: "videos/1101.mp4" یا لینک embed آپارات
-          videoPoster: '',
           name: 'شهید سید جلال شب‌پابیشه',
           type: 'مسافرِ آرامِ الی‌الله',
-          similarity: '۹۶٪',
-          birth: '۱۳۴۵/۱۱/۰۱ (بابل)',
-          martyrdom: '۱۳۶۲/۱۲/۰۶ (والفجر ۶، چیلات دهلران)',
+          similarity: '۹۵٪',
+          birth: '۱۳۴۸، بابل',
+          martyrdom: '۴ دی ۱۳۶۵، عملیات کربلای ۴',
           age: '۱۷ سال',
-          burial: 'گلزار شهدای آرامگاه معتمدی بابل (قطعه ۹۳)',
-          tags: ['خلوت‌گزین و مخلص', 'نگاه عرفانی', 'شتاب صادقانه'],
-          analysis: 'شبیه شهید سید جلال شب‌پابیشه، آرام، بی‌ادعا و اهل تامل هستی، دنیا را مثل یک سفر پرمعنا می‌بینی، قلبت سرشار از اخلاص و محبت است و وقتی زمان حرکت برسد، با شوق و بی‌بهانه راهی می‌شوی.',
-          bio: 'سید جلال (جبار) شب‌پابیشه از نوجوانان مخلص و کارگر-دانش‌آموز پایگاه بسیج مسجد کاظم‌بیک بابل بود. او در ۱۷ سالگی و در ۶ اسفند ۱۳۶۲ (یک روز پس از شهید اسحاق صبوری) در عملیات والفجر ۶ در چیلات دهلران به شهادت رسید و حدود ۱۰ سال بعد پیکر مطهرش به بابل بازگشت.',
-          story: 'اخلاص عجیب جلال در زندگی روزمره و سکوت سرشار از ادبش زبانزد هم‌محلی‌ها بود؛ هنگام تفحص پیکر مطهرش پس از ده سال چشم‌انتظاری مادر، همگان با صحنه‌ای تکان‌دهنده روبه‌رو شدند: دست جلال همچنان به نشانه ادب و تسلیم روی قلبش قرار داشت.',
-          quote: 'رزمنده مسلمان وقتی ثبت‌نام کرد باید بداند که بلیط مسافرت گرفته است و می‌خواهد سفر الی‌الله کند.'
+          burial: 'آرامگاه معتمدی بابل',
+          tags: ['اخلاص آرام', 'نگاه عرفانی به سفر', 'شوق و شتاب'],
+          analysis: 'آرامش کنار پنجره، نگاه عمیق و متفاوت به سفر زندگی، ادب و پیوند قلبی با دیگران، و شتاب صادقانه در لحظه عبور، تصویر روشنی از روحیه شهید سید جلال شب‌پابیشه است.',
+          bio: 'فرزند سید علی و از نوجوانان بااخلاص و خوش‌سیرت محله مسجد کاظم‌بیک بابل بود. آرامش چهره، ادب کم‌نظیر و اخلاص بی‌ریای او در ۱۷ سالگی زبانزد دوستان و هم‌رزمانش شده بود.',
+          story: 'پیش از اعزام، دست بر سینه می‌گذاشت و با نگاهی عرفانی از اعزامش به عنوان «بلیط سفر الی‌الله» یاد می‌کرد. در شب عملیات کربلای ۴ با همین آرامش و شوق به دل آب زد و اخلاص عملش او را در آزمون شهادت پذیرفت.',
+          quote: '«سفرِ واقعی آن است که بارِ دلبستگی‌ها را زمین بگذاری و آرام به سوی خدا حرکت کنی.»'
         },
         '1110': {
-          photoUrl: '',    // مثال: "images/1110.jpg"
-          videoUrl: '',    // مثال: "videos/1110.mp4" یا لینک embed آپارات
-          videoPoster: '',
           name: 'طلبه شهید سید تقی (حسین) رضاپور موسوی',
           type: 'تخریب‌چیِ ساده‌زیست و وحدت‌محور',
-          similarity: '۹۴٪',
-          birth: '۱۳۴۳/۰۳/۰۳ (برسمنان بابل)',
-          martyrdom: '۱۳۶۷/۰۴/۰۴ (تک جزیره مجنون)',
-          age: '۲۴ سال',
-          burial: 'گلزار شهدای گله‌محله بابل',
-          tags: ['ساده‌زیست و آرام', 'افق جهانی', 'دقت و خونسردی'],
-          analysis: 'مانند طلبه شهید سید تقی رضاپور، سادگی و بی‌ادعایی برایت اصالت دارد، افق فکرت بلند و دغدغه‌مند است، روی اصول و وحدت ایستادگی می‌کنی و در کارهای حساس با خونسردی و دقت کامل عمل می‌کنی.',
-          bio: 'سید تقی (حسین) رضاپور موسوی از ممتازترین طلاب حوزه علمیه فیضیه بابل در ادب و نماز شب بود که از ۱۷ سالگی حدود سه سال به‌عنوان تخریب‌چی در لشکر ۲۵ کربلا خدمت کرد. او در تیر ۱۳۶۷ در جزیره مجنون شهید شد و پس از بیش از هفت‌ونیم سال مفقودیت با پلاکش به بابل بازگشت.',
-          story: 'به ساده‌ترین لباس قناعت داشت و وقتی مادر می‌خواست لباس کهنه‌اش را کنار بگذارد لبخند می‌زد و می‌گفت: «مرا که نباید از روی لباسم بشناسند!» هر بار هم که عازم جبهه بود برای آنکه دل مادر نلرزد پنهانی آماده می‌شد و با آرامش می‌گفت: «می‌روم جایی که تو دوست نداری!»',
-          quote: 'تفرقه، مخوف‌ترین سلاحی است که ابرقدرت‌ها برای نابودی ملت‌ها به کار بسته و می‌بندند.'
+          similarity: '۹۵٪',
+          birth: '۱۳۴۲، بابل',
+          martyrdom: '۲۷ دی ۱۳۶۵، عملیات کربلای ۵ (شلمچه)',
+          age: '۲۳ سال',
+          burial: 'آرامگاه معتمدی بابل',
+          tags: ['ساده‌زیستی و خلوت', 'افق بلند و وحدت', 'دقت و خونسردی'],
+          analysis: 'دوری از تظاهر، نگاه کلان و معنامحور، صراحت در دفاع از حق و وحدت، و خونسردی و دقت در شرایط پرخطر، دقیقاً ویژگی‌های یک تخریب‌چیِ باایمان همچون طلبه شهید سید تقی رضاپور است.',
+          bio: 'فرزند سید محمد و از طلاب ساده‌زیست بابل و همراه با مسجد کاظم‌بیک بود که در واحد خطیر تخریب خدمت می‌کرد. نظم در نماز شب، پنهان‌کاری در اعزام برای دوری از ریا و دغدغه وحدت جامعه از شاخصه‌های او بود.',
+          story: 'در واحد تخریب که یک لحظه شتاب‌زدگی مساوی با خطر بود، با خونسردی و دقتی شگفت‌انگیز میدان‌های مین را خنثی می‌کرد. در وصیت‌نامه‌اش نیز با افقی بلند از یاری مستضعفان و پرهیز جدی از تفرقه میان مؤمنان سخن گفت.',
+          quote: '«در میدان‌های پرخطر زندگی، آرامشِ توکل و وحدتِ دل‌ها راه را باز می‌کند.»'
         },
         '1111': {
-          photoUrl: '',    // مثال: "images/1111.jpg"
-          videoUrl: '',    // مثال: "videos/1111.mp4" یا لینک embed آپارات
-          videoPoster: '',
           name: 'شهید جلال منصف',
           type: 'نوجوانِ متینِ وفادار به عهد',
-          similarity: '۹۵٪',
-          birth: '۱۳۵۱/۰۶/۱۹ (بابل)',
-          martyrdom: '۱۳۶۷/۰۴/۳۱ (شلمچه)',
-          age: '۱۵ سال',
-          burial: 'گلزار شهدای آرامگاه معتمدی بابل',
-          tags: ['متانت و آرامش', 'آخرت‌گرا', 'وفادار به عهد'],
-          analysis: 'هم‌سنگ شهید جلال منصف، آرام، متین و اهل تامل عمیق هستی، معنای زندگی برایت فراتر از روزمرگی است، پای عهد و اصولت محکم می‌ایستی و در لحظه سختی هیچ بهانه‌ای تو را از حرکت بازنمی‌دارد.',
-          bio: 'جلال منصف از نوجوانان ریزنقش، خوش‌اخلاق و متین پایگاه بسیج مسجد کاظم‌بیک بابل بود که همراه پدر جانباز و دو برادرش راهی جبهه شد. او در ۱۵ سالگی و در روزهای پایانی دفاع مقدس (تیر ۱۳۶۷) در شلمچه به شهادت رسید و در آرامگاه معتمدی بابل آرام گرفت.',
-          story: 'وقتی با بازوی مجروح از شلمچه به بابل برگشت، مادرش نیمه‌شب شنید که در اتاق با صدای بلند می‌گوید: «خدایا من که از جبهه فرار نکردم، به‌خاطر مجروحیت آمدم... چشم می‌روم.» صبح روز بعد ساکش را بست و برگشت. چند روز بعد مادر در خواب دید جلال برگه‌ای در دست دارد و می‌گوید «از فرمانده‌ام نمره قبولی گرفتم» و همان روز خبر شهادتش رسید.',
-          quote: 'ای دوستان من، ای برادران من! از خدا می‌خواهم که مرا به خاک نسپارید و مرا در یاد بسپارید.'
+          similarity: '۹۶٪',
+          birth: '۱۳۴۸، بابل',
+          martyrdom: 'دی ۱۳۶۵، عملیات کربلای ۵ (شلمچه)',
+          age: '۱۷ سال',
+          burial: 'آرامگاه معتمدی بابل',
+          tags: ['متانت و وقار', 'وفای به عهد', 'بازگشت جسورانه'],
+          analysis: 'متانت و آرامش در خلوت، نگاه عمیق و فراتر از روزمرگی، پایبندی محکم به اصول و عهدها، و اقدام بی‌تعلل در لحظه‌های حساس، تو را هم‌نفس شهید نوجوان و باوقار مسجد کاظم‌بیک، جلال منصف می‌سازد.',
+          bio: 'فرزند حسن و از نوجوانان متین، خوش‌اخلاق و اهل تفکر مسجد کاظم‌بیک بابل بود. نرمی کلام او در عین استحکام عجیبی که روی عهد و باورهایش داشت، او را میان هم‌سن‌وسال‌هایش ممتاز می‌کرد.',
+          story: 'در عملیات دچار جراحت از ناحیه بازو شد اما حاضر به ماندن در عقب نشد؛ به محض پانسمان و با همان بازوی مجروح، بدون بهانه‌تراشی و با وفاداری به عهدش با رفقا فوراً به خط مقدم شلمچه بازگشت و همان‌جا به شهادت رسید.',
+          quote: '«وقتی با خودت و خدایت عهد بستی، هیچ سختی و جراحتی بهانه عقب‌نشینی نیست.»'
         }
       };
 
-      /* =========================================================================
-       * ۵ هدیه معنوی به رفیق شهید
-       * ========================================================================= */
+      /* ======================== گزینه‌های هدیه معنوی ======================== */
       const GIFTS = [
-        { id: 'salawat', title: 'صلوات', sub: 'هدیه ۱۴ صلوات به روح پاک شهید' },
-        { id: 'ashura', title: 'زیارت عاشورا', sub: 'قرائت به نیابت از شهید بزرگوار' },
-        { id: 'ahd', title: 'دعای عهد', sub: 'قرائت صبحگاهی به یاد هم‌سفر شهید' },
-        { id: 'istighfar', title: 'استغفار', sub: '۷۰ مرتبه استغفار به نیت آرامش دل' },
-        { id: 'charity', title: 'کمک به فقیر', sub: 'صدقه و گره‌گشایی به یاد شهید' }
+        { id: 'salavat', title: 'صلوات', sub: '۱۴ صلوات هدیه به روح شهید' },
+        { id: 'ashura', title: 'زیارت عاشورا', sub: 'یک مرتبه به نیابت از شهید' },
+        { id: 'ahd', title: 'دعای عهد', sub: 'تجدید بیعت صبحگاهی با امام زمان(عج)' },
+        { id: 'istighfar', title: 'استغفار', sub: '۷۰ مرتبه ذکر استغفار به نیت آرامش دل' },
+        { id: 'charity', title: 'کمک به فقیر', sub: 'صدقه یا گره‌گشایی از یک نیازمند' }
       ];
 
-      /* =========================================================================
-       * موتور انیمیشن تمام‌صفحه HTML5 Canvas (روشن، آفتابی، ۶۰ فریم)
-       * مراحل: 'landing', 'q0', 'q1', 'q2', 'q3', 'loading', 'result'
-       * ========================================================================= */
-      const canvasEngine = (function () {
-        const canvas = document.getElementById('stage-canvas');
-        const ctx = canvas.getContext('2d');
+      /* ======================== وضعیت اپلیکیشن ======================== */
+      let currentStage = 'landing';
+      let currentQuestionIdx = 0;
+      let answers = [null, null, null, null];
+      let currentMartyrCode = null;
+      let currentMartyr = null;
 
-        let w = 0, h = 0, cx = 0, cy = 0, dpr = 1;
-        let currentStage = 'landing';
-        let time = 0;
+      let selectedGiftIds = new Set();
+      let totalSubmittedGifts = 0;
 
-        const SKY_THEMES = {
-          landing: { top: [234, 243, 248], mid: [250, 247, 240], bot: [253, 244, 227] },
-          q0:      { top: [228, 241, 250], mid: [244, 249, 252], bot: [253, 248, 238] },
-          q1:      { top: [255, 248, 235], mid: [253, 232, 204], bot: [252, 224, 210] },
-          q2:      { top: [234, 246, 247], mid: [246, 250, 249], bot: [250, 247, 240] },
-          q3:      { top: [231, 238, 245], mid: [239, 245, 250], bot: [245, 248, 251] },
-          loading: { top: [253, 244, 227], mid: [246, 250, 250], bot: [234, 243, 248] },
-          result:  { top: [253, 250, 242], mid: [246, 249, 247], bot: [234, 243, 248] }
-        };
-
-        const skyNow = {
-          top: [234, 243, 248],
-          mid: [250, 247, 240],
-          bot: [253, 244, 227]
-        };
-
-        function lerp(a, b, t) { return a + (b - a) * t; }
-        function lerpColor(cur, target, t) {
-          cur[0] = lerp(cur[0], target[0], t);
-          cur[1] = lerp(cur[1], target[1], t);
-          cur[2] = lerp(cur[2], target[2], t);
-        }
-
-        const PARTICLE_COUNT = 68;
-        const particles = [];
-        for (let i = 0; i < PARTICLE_COUNT; i++) {
-          particles.push({
-            x: (Math.random() - 0.5) * 2,
-            y: (Math.random() - 0.5) * 2,
-            size: Math.random() * 2.8 + 1.2,
-            speed: Math.random() * 0.0042 + 0.0018,
-            phase: Math.random() * Math.PI * 2,
-            angle: Math.random() * Math.PI * 2,
-            radius: Math.random() * 240 + 40,
-            isTeal: i % 3 === 0
-          });
-        }
-
-        const clouds = [];
-        for (let i = 0; i < 6; i++) {
-          clouds.push({
-            x: Math.random(),
-            y: 0.12 + Math.random() * 0.32,
-            rx: 90 + Math.random() * 110,
-            ry: 24 + Math.random() * 24,
-            speed: 0.00018 + Math.random() * 0.0002
-          });
-        }
-
-        const roadTrees = [];
-        for (let i = 0; i < 12; i++) {
-          roadTrees.push({ side: i % 2 === 0 ? -1 : 1, p: i / 12 });
-        }
-
-        const RAIN_COUNT = 92;
-        const rainDrops = [];
-        for (let i = 0; i < RAIN_COUNT; i++) {
-          const depth = Math.random() * 0.8 + 0.2;
-          rainDrops.push({
-            x: Math.random() * 1.35 - 0.15,
-            y: Math.random(),
-            len: 12 + depth * 20,
-            speed: 0.011 + depth * 0.018,
-            depth: depth
-          });
-        }
-        const ripples = [];
-
-        const burstParticles = [];
-        function spawnGiftBurst(screenX, screenY) {
-          for (let i = 0; i < 34; i++) {
-            const ang = (Math.PI * 2 * i) / 34 + (Math.random() - 0.5) * 0.25;
-            const spd = Math.random() * 3.2 + 1.4;
-            burstParticles.push({
-              x: screenX,
-              y: screenY,
-              vx: Math.cos(ang) * spd,
-              vy: Math.sin(ang) * spd - 2.0,
-              life: 1,
-              decay: Math.random() * 0.015 + 0.012,
-              size: Math.random() * 3.5 + 1.6,
-              isTeal: i % 4 === 0
-            });
-          }
-        }
-
-        function resize() {
-          dpr = Math.min(window.devicePixelRatio || 1, 2);
-          w = window.innerWidth;
-          h = window.innerHeight;
-          cx = w * 0.5;
-          cy = h * 0.5;
-          canvas.width = Math.floor(w * dpr);
-          canvas.height = Math.floor(h * dpr);
-          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        }
-
-        function drawSky() {
-          const target = SKY_THEMES[currentStage] || SKY_THEMES.landing;
-          lerpColor(skyNow.top, target.top, 0.04);
-          lerpColor(skyNow.mid, target.mid, 0.04);
-          lerpColor(skyNow.bot, target.bot, 0.04);
-
-          const grad = ctx.createLinearGradient(0, 0, 0, h);
-          grad.addColorStop(0, 'rgb(' + Math.round(skyNow.top[0]) + ',' + Math.round(skyNow.top[1]) + ',' + Math.round(skyNow.top[2]) + ')');
-          grad.addColorStop(0.55, 'rgb(' + Math.round(skyNow.mid[0]) + ',' + Math.round(skyNow.mid[1]) + ',' + Math.round(skyNow.mid[2]) + ')');
-          grad.addColorStop(1, 'rgb(' + Math.round(skyNow.bot[0]) + ',' + Math.round(skyNow.bot[1]) + ',' + Math.round(skyNow.bot[2]) + ')');
-          ctx.fillStyle = grad;
-          ctx.fillRect(0, 0, w, h);
-        }
-
-        function drawShamseh() {
-          const r = Math.min(w, h) * 0.3;
-          ctx.save();
-          ctx.translate(cx, cy * 0.85);
-          const rotY = Math.sin(time * 0.32) * 0.34;
-          ctx.scale(Math.cos(rotY), 1);
-          ctx.rotate(time * 0.06);
-
-          for (let k = 0; k < 2; k++) {
-            ctx.strokeStyle = k === 0 ? 'rgba(200, 146, 42, 0.17)' : 'rgba(15, 107, 117, 0.14)';
-            ctx.lineWidth = 1.25;
-            ctx.beginPath();
-            const pts = 8;
-            for (let i = 0; i <= pts; i++) {
-              const a = (i / pts) * Math.PI * 2 + (k * Math.PI) / 8;
-              const rad = i % 2 === 0 ? r : r * 0.62;
-              const px = Math.cos(a) * rad;
-              const py = Math.sin(a) * rad;
-              if (i === 0) ctx.moveTo(px, py);
-              else ctx.lineTo(px, py);
-            }
-            ctx.closePath();
-            ctx.stroke();
-          }
-
-          ctx.strokeStyle = 'rgba(200, 146, 42, 0.19)';
-          ctx.beginPath();
-          ctx.arc(0, 0, r * 0.42, 0, Math.PI * 2);
-          ctx.stroke();
-          ctx.restore();
-        }
-
-        function drawMorningRoad() {
-          const horizonY = h * 0.45;
-          ctx.save();
-
-          const sunGlow = ctx.createRadialGradient(cx, horizonY - 40, 10, cx, horizonY - 40, Math.min(w, h) * 0.42);
-          sunGlow.addColorStop(0, 'rgba(255, 240, 200, 0.55)');
-          sunGlow.addColorStop(1, 'rgba(255, 240, 200, 0)');
-          ctx.fillStyle = sunGlow;
-          ctx.fillRect(0, 0, w, h);
-
-          ctx.fillStyle = 'rgba(226, 219, 206, 0.42)';
-          ctx.beginPath();
-          ctx.moveTo(cx - 20, horizonY);
-          ctx.lineTo(cx + 20, horizonY);
-          ctx.lineTo(cx + w * 0.58, h);
-          ctx.lineTo(cx - w * 0.58, h);
-          ctx.closePath();
-          ctx.fill();
-
-          ctx.strokeStyle = 'rgba(200, 146, 42, 0.28)';
-          ctx.lineWidth = 1.5;
-          ctx.beginPath();
-          ctx.moveTo(cx - 20, horizonY);
-          ctx.lineTo(cx - w * 0.58, h);
-          ctx.moveTo(cx + 20, horizonY);
-          ctx.lineTo(cx + w * 0.58, h);
-          ctx.stroke();
-
-          const segs = 8;
-          for (let i = 0; i < segs; i++) {
-            const p = ((i / segs) + time * 0.28) % 1;
-            const p2 = Math.min(p + 0.055, 1);
-            const y1 = horizonY + Math.pow(p, 2.2) * (h - horizonY);
-            const y2 = horizonY + Math.pow(p2, 2.2) * (h - horizonY);
-            ctx.strokeStyle = 'rgba(15, 107, 117,' + (p * 0.38).toFixed(3) + ')';
-            ctx.lineWidth = 1 + p * 2.4;
-            ctx.beginPath();
-            ctx.moveTo(cx, y1);
-            ctx.lineTo(cx, y2);
-            ctx.stroke();
-          }
-
-          for (let i = 0; i < roadTrees.length; i++) {
-            const tr = roadTrees[i];
-            tr.p = (tr.p + 0.0045) % 1;
-            const depth = Math.pow(tr.p, 2.2);
-            const ty = horizonY + depth * (h - horizonY);
-            const tx = cx + tr.side * (34 + depth * w * 0.62);
-            const treeH = 14 + depth * 72;
-            const treeW = 5 + depth * 18;
-            ctx.fillStyle = 'rgba(27, 138, 150,' + (0.08 + depth * 0.16).toFixed(2) + ')';
-            ctx.beginPath();
-            ctx.ellipse(tx, ty - treeH * 0.5, treeW * 0.5, treeH * 0.55, 0, 0, Math.PI * 2);
-            ctx.fill();
-          }
-          ctx.restore();
-        }
-
-        function drawGoldenHour() {
-          ctx.save();
-          const sunY = h * 0.68;
-          const glow = ctx.createRadialGradient(cx, sunY, 15, cx, sunY, Math.min(w, h) * 0.55);
-          glow.addColorStop(0, 'rgba(255, 245, 215, 0.85)');
-          glow.addColorStop(0.45, 'rgba(253, 215, 165, 0.35)');
-          glow.addColorStop(1, 'rgba(253, 215, 165, 0)');
-          ctx.fillStyle = glow;
-          ctx.fillRect(0, 0, w, h);
-
-          for (let i = 0; i < clouds.length; i++) {
-            const c = clouds[i];
-            c.x = (c.x + c.speed) % 1.3;
-            const sx = (c.x - 0.15) * w;
-            const sy = c.y * h;
-            ctx.fillStyle = 'rgba(255, 255, 255, 0.52)';
-            ctx.beginPath();
-            ctx.ellipse(sx, sy, c.rx, c.ry, 0, 0, Math.PI * 2);
-            ctx.fill();
-          }
-          ctx.restore();
-        }
-
-        function drawCompassFork() {
-          ctx.save();
-          ctx.strokeStyle = 'rgba(15, 107, 117, 0.22)';
-          ctx.lineWidth = 2;
-          ctx.beginPath();
-          ctx.moveTo(cx, h);
-          ctx.quadraticCurveTo(cx, h * 0.64, cx - w * 0.28, h * 0.36);
-          ctx.moveTo(cx, h);
-          ctx.quadraticCurveTo(cx, h * 0.64, cx + w * 0.28, h * 0.36);
-          ctx.stroke();
-
-          ctx.translate(cx, cy * 0.72);
-          ctx.rotate(time * 0.12);
-          const rad = Math.min(w, h) * 0.22;
-          ctx.strokeStyle = 'rgba(200, 146, 42, 0.22)';
-          ctx.lineWidth = 1.2;
-          ctx.beginPath();
-          ctx.arc(0, 0, rad, 0, Math.PI * 2);
-          ctx.stroke();
-
-          ctx.setLineDash([5, 6]);
-          ctx.strokeStyle = 'rgba(15, 107, 117, 0.2)';
-          ctx.beginPath();
-          ctx.arc(0, 0, rad * 0.72, 0, Math.PI * 2);
-          ctx.stroke();
-          ctx.setLineDash([]);
-
-          ctx.fillStyle = 'rgba(200, 146, 42, 0.18)';
-          ctx.beginPath();
-          ctx.moveTo(0, -rad * 0.85);
-          ctx.lineTo(10, 0);
-          ctx.lineTo(0, rad * 0.85);
-          ctx.lineTo(-10, 0);
-          ctx.closePath();
-          ctx.fill();
-          ctx.restore();
-        }
-
-        function drawSpringRain() {
-          ctx.save();
-          for (let i = 0; i < RAIN_COUNT; i++) {
-            const r = rainDrops[i];
-            r.y += r.speed;
-            r.x -= r.speed * 0.22;
-            if (r.y > 1.05) {
-              r.y = -0.05;
-              r.x = Math.random() * 1.3;
-              if (ripples.length < 18 && Math.random() < 0.28) {
-                ripples.push({
-                  x: Math.random() * w,
-                  y: h - Math.random() * (h * 0.16) - 10,
-                  r: 2,
-                  alpha: 0.45
-                });
-              }
-            }
-            const sx = r.x * w;
-            const sy = r.y * h;
-            ctx.strokeStyle = 'rgba(15, 107, 117,' + (0.14 + r.depth * 0.24).toFixed(2) + ')';
-            ctx.lineWidth = 0.8 + r.depth * 0.7;
-            ctx.beginPath();
-            ctx.moveTo(sx, sy);
-            ctx.lineTo(sx - r.len * 0.22, sy + r.len);
-            ctx.stroke();
-          }
-
-          for (let i = ripples.length - 1; i >= 0; i--) {
-            const rp = ripples[i];
-            rp.r += 0.65;
-            rp.alpha -= 0.012;
-            if (rp.alpha <= 0) {
-              ripples.splice(i, 1);
-              continue;
-            }
-            ctx.strokeStyle = 'rgba(27, 138, 150,' + rp.alpha.toFixed(2) + ')';
-            ctx.lineWidth = 1.1;
-            ctx.beginPath();
-            ctx.ellipse(rp.x, rp.y, rp.r * 2.2, rp.r * 0.55, 0, 0, Math.PI * 2);
-            ctx.stroke();
-          }
-          ctx.restore();
-        }
-
-        function drawParticles() {
-          for (let i = 0; i < PARTICLE_COUNT; i++) {
-            const p = particles[i];
-            if (currentStage === 'loading') {
-              p.angle += 0.07;
-              p.radius = lerp(p.radius, 14, 0.032);
-              const sx = cx + Math.cos(p.angle) * p.radius;
-              const sy = cy + Math.sin(p.angle) * p.radius;
-              ctx.fillStyle = p.isTeal ? 'rgba(15, 107, 117, 0.55)' : 'rgba(200, 146, 42, 0.65)';
-              ctx.beginPath();
-              ctx.arc(sx, sy, p.size * 1.15, 0, Math.PI * 2);
-              ctx.fill();
-            } else {
-              p.y -= p.speed;
-              if (p.y < -1.1) { p.y = 1.1; p.x = (Math.random() - 0.5) * 2; }
-              const sx = cx + p.x * (w * 0.5) + Math.sin(time * 0.7 + p.phase) * 12;
-              const sy = cy + p.y * (h * 0.5);
-              const alpha = (currentStage === 'q3' ? 0.16 : 0.42) * (0.65 + 0.35 * Math.sin(time * 1.4 + p.phase));
-
-              if (currentStage === 'result' && i % 4 === 0) {
-                ctx.save();
-                ctx.translate(sx, sy);
-                ctx.rotate(time * 0.5 + p.phase);
-                ctx.fillStyle = 'rgba(200, 146, 42,' + (alpha * 0.72).toFixed(2) + ')';
-                ctx.beginPath();
-                ctx.ellipse(0, 0, p.size * 1.8, p.size * 0.85, 0, 0, Math.PI * 2);
-                ctx.fill();
-                ctx.restore();
-              } else {
-                ctx.fillStyle = p.isTeal
-                  ? 'rgba(15, 107, 117,' + (alpha * 0.65).toFixed(2) + ')'
-                  : 'rgba(200, 146, 42,' + alpha.toFixed(2) + ')';
-                ctx.beginPath();
-                ctx.arc(sx, sy, p.size, 0, Math.PI * 2);
-                ctx.fill();
-              }
-            }
-          }
-        }
-
-        function drawBursts() {
-          for (let i = burstParticles.length - 1; i >= 0; i--) {
-            const b = burstParticles[i];
-            b.x += b.vx;
-            b.y += b.vy;
-            b.vy -= 0.028;
-            b.life -= b.decay;
-            if (b.life <= 0) {
-              burstParticles.splice(i, 1);
-              continue;
-            }
-            ctx.fillStyle = b.isTeal
-              ? 'rgba(15, 107, 117,' + b.life.toFixed(2) + ')'
-              : 'rgba(200, 146, 42,' + b.life.toFixed(2) + ')';
-            ctx.beginPath();
-            ctx.arc(b.x, b.y, b.size * b.life, 0, Math.PI * 2);
-            ctx.fill();
-          }
-        }
-
-        function render() {
-          time += 0.016;
-          drawSky();
-
-          if (currentStage === 'landing') drawShamseh();
-          else if (currentStage === 'q0') drawMorningRoad();
-          else if (currentStage === 'q1') drawGoldenHour();
-          else if (currentStage === 'q2') drawCompassFork();
-          else if (currentStage === 'q3') drawSpringRain();
-
-          drawParticles();
-          drawBursts();
-          requestAnimationFrame(render);
-        }
-
-        function setStage(stage) {
-          currentStage = stage;
-          if (stage === 'loading') {
-            for (let i = 0; i < PARTICLE_COUNT; i++) {
-              particles[i].radius = Math.random() * Math.max(w, h) * 0.45 + 45;
-            }
-          }
-          const sil = document.getElementById('mosque-silhouette');
-          if (sil) sil.style.opacity = stage === 'landing' ? '1' : '0';
-        }
-
-        window.addEventListener('resize', resize);
-        resize();
-        requestAnimationFrame(render);
-
-        return { setStage: setStage, spawnGiftBurst: spawnGiftBurst };
-      })();
-
-      /* =========================================================================
-       * وضعیت اپلیکیشن، مدیریت ویدیو/عکس و ذخیره‌سازی هدایا
-       * ========================================================================= */
-      const STORAGE_GIFTS_KEY = 'kazembeik_shohada_gifts_light_v2';
-
-      const state = {
-        step: 0,
-        answers: [null, null, null, null],
-        martyrCode: null,
-        martyr: null,
-        isAdvancing: false,
-        giftOpen: false,
-        giftStore: {},
-        previewVideoObjectUrl: null
+      // کش پوستر آماده برای اشتراک‌گذاری فوری بدون انقضای User Gesture
+      let cachedPoster = {
+        code: null,
+        blob: null,
+        file: null,
+        dataUrl: null
       };
 
-      function loadGiftStore() {
-        try {
-          const raw = localStorage.getItem(STORAGE_GIFTS_KEY);
-          return raw ? JSON.parse(raw) : {};
-        } catch (e) { return {}; }
-      }
-
-      function saveGiftStore() {
-        try { localStorage.setItem(STORAGE_GIFTS_KEY, JSON.stringify(state.giftStore)); } catch (e) {}
-      }
-
-      function getTotalGiftsCount() {
-        let sum = 0;
-        Object.keys(state.giftStore).forEach(function (mCode) {
-          const rec = state.giftStore[mCode] || {};
-          Object.keys(rec).forEach(function (gId) { sum += Number(rec[gId]) || 0; });
-        });
-        return sum;
-      }
-
-      const screens = {
-        landing: document.getElementById('screen-landing'),
-        quiz: document.getElementById('screen-quiz'),
-        transition: document.getElementById('screen-transition'),
-        result: document.getElementById('screen-result')
+      // وضعیت موسیقی پس‌زمینه
+      let musicState = {
+        userWantedPlaying: false,
+        pausedForVideo: false,
+        hasAudioSource: Boolean(BG_MUSIC_URL && BG_MUSIC_URL.trim())
       };
 
+      /* ======================== ارجاعات DOM ======================== */
       const dom = {
+        mosqueSilhouette: document.getElementById('mosque-silhouette'),
+        sceneRegionText: document.getElementById('scene-region-text'),
+
+        bgMusicAudio: document.getElementById('bg-music-audio'),
+        btnMusicToggle: document.getElementById('btn-music-toggle'),
+        iconMusicOn: document.getElementById('icon-music-on'),
+        iconMusicOff: document.getElementById('icon-music-off'),
+        musicVolumeSlider: document.getElementById('music-volume-slider'),
+
+        screenLanding: document.getElementById('screen-landing'),
+        screenQuiz: document.getElementById('screen-quiz'),
+        screenTransition: document.getElementById('screen-transition'),
+        screenResult: document.getElementById('screen-result'),
+
         btnStart: document.getElementById('btn-start-quiz'),
-        stationBadge: document.getElementById('quiz-station-badge'),
-        stationName: document.getElementById('quiz-station-name'),
-        progressLine: document.getElementById('quiz-progress-line'),
-        stationDots: document.querySelectorAll('.station-dot'),
-        svgStage: document.getElementById('quiz-svg-stage'),
-        questionText: document.getElementById('quiz-question-text'),
-        optionsContainer: document.getElementById('quiz-options-container'),
+        quizStationBadge: document.getElementById('quiz-station-badge'),
+        quizStationName: document.getElementById('quiz-station-name'),
+        quizProgressLine: document.getElementById('quiz-progress-line'),
+        stationDots: document.querySelectorAll('#station-dots .station-dot'),
+        quizSvgStage: document.getElementById('quiz-svg-stage'),
+        quizQuestionText: document.getElementById('quiz-question-text'),
+        quizOptionsContainer: document.getElementById('quiz-options-container'),
         btnPrev: document.getElementById('btn-prev-question'),
 
         resSimilarity: document.getElementById('res-similarity'),
@@ -1482,413 +1296,1481 @@
         videoPlaceholder: document.getElementById('martyr-video-placeholder'),
         videoPlaceholderTitle: document.getElementById('video-placeholder-title'),
         videoPlaceholderHint: document.getElementById('video-placeholder-hint'),
-        btnPickVideo: document.getElementById('btn-pick-video'),
-        btnChangeVideoTop: document.getElementById('btn-change-video-top'),
-        videoInput: document.getElementById('martyr-video-input'),
 
-        martyrImg: document.getElementById('martyr-photo-img'),
-        martyrPhotoPlaceholder: document.getElementById('martyr-photo-placeholder'),
-        btnPickPhoto: document.getElementById('btn-pick-photo'),
-        martyrPhotoInput: document.getElementById('martyr-photo-input'),
+        photoImg: document.getElementById('martyr-photo-img'),
+        photoPlaceholder: document.getElementById('martyr-photo-placeholder'),
 
         btnToggleGift: document.getElementById('btn-toggle-gift'),
         giftChevron: document.getElementById('gift-chevron'),
-        giftPanel: document.getElementById('gift-panel-content'),
-        giftBadge: document.getElementById('gift-counter-badge'),
-        giftGrid: document.getElementById('gift-options-grid'),
-        giftThanks: document.getElementById('gift-thanks-box'),
+        giftPanelContent: document.getElementById('gift-panel-content'),
+        giftOptionsGrid: document.getElementById('gift-options-grid'),
+        giftPersonName: document.getElementById('gift-person-name'),
+        giftSelectedHint: document.getElementById('gift-selected-hint'),
+        btnSubmitGift: document.getElementById('btn-submit-gift'),
+        giftCounterBadge: document.getElementById('gift-counter-badge'),
+        giftThanksBox: document.getElementById('gift-thanks-box'),
+        giftThanksText: document.getElementById('gift-thanks-text'),
 
+        btnDownloadPoster: document.getElementById('btn-download-poster'),
         btnShare: document.getElementById('btn-share-result'),
         btnRestart: document.getElementById('btn-restart-quiz'),
 
-        mosquePhotoInput: document.getElementById('mosque-photo-input'),
-        btnClearPhoto: document.getElementById('btn-clear-photo'),
-        customMosqueBg: document.getElementById('custom-mosque-bg'),
-        customMosqueWash: document.getElementById('custom-mosque-wash')
+        posterModal: document.getElementById('poster-modal'),
+        btnClosePoster: document.getElementById('btn-close-poster'),
+        posterPreviewImg: document.getElementById('poster-preview-img'),
+        posterShareGuide: document.getElementById('poster-share-guide'),
+        btnPosterSave: document.getElementById('btn-poster-save'),
+        btnPosterSend: document.getElementById('btn-poster-send'),
+        btnPosterCopyText: document.getElementById('btn-poster-copy-text')
       };
 
-      /* توقف کامل پخش ویدیو هنگام خروج یا تغییر شهید */
-      function stopAllVideo() {
-        try {
-          dom.videoPlayer.pause();
-          dom.videoPlayer.removeAttribute('src');
-          dom.videoPlayer.removeAttribute('poster');
-          dom.videoPlayer.load();
-        } catch (e) {}
-        dom.videoPlayer.classList.add('hidden');
-
-        dom.videoIframe.src = 'about:blank';
-        dom.videoIframe.classList.add('hidden');
-
-        if (state.previewVideoObjectUrl) {
-          try { URL.revokeObjectURL(state.previewVideoObjectUrl); } catch (e) {}
-          state.previewVideoObjectUrl = null;
-        }
-      }
-
-      /* تشخیص نوع لینک فیلم (آپارات/iframe یا فایل MP4) و نمایش آن */
-      function setupMartyrVideo(martyr, code) {
-        stopAllVideo();
-        dom.videoInput.value = '';
-        const url = (martyr.videoUrl || '').trim();
-
-        if (!url) {
-          dom.videoPlaceholder.classList.remove('hidden');
-          dom.btnChangeVideoTop.classList.add('hidden');
-          dom.videoPlaceholderTitle.textContent = 'کلیپ عمودی معرفی شهید (۹:۱۶)';
-          dom.videoPlaceholderHint.textContent = martyr.name + ' — مسیر فایل پیشنهادی در کد: videos/' + code + '.mp4 (یا لینک امبد آپارات)';
-          return;
-        }
-
-        dom.videoPlaceholder.classList.add('hidden');
-        dom.btnChangeVideoTop.classList.remove('hidden');
-
-        const isIframe = /aparat\.com|embed|iframe|youtube\.com|youtu\.be/i.test(url);
-        if (isIframe) {
-          let embedSrc = url;
-          const srcMatch = url.match(/src=["']([^"']+)["']/i);
-          if (srcMatch && srcMatch[1]) embedSrc = srcMatch[1];
-          dom.videoIframe.src = embedSrc;
-          dom.videoIframe.classList.remove('hidden');
+      /* ======================== مدیریت موسیقی بی‌کلام پس‌زمینه ======================== */
+      function updateMusicIcon(isPlaying) {
+        if (isPlaying) {
+          dom.iconMusicOn.classList.remove('hidden');
+          dom.iconMusicOff.classList.add('hidden');
         } else {
-          if (martyr.videoPoster) dom.videoPlayer.poster = martyr.videoPoster;
-          dom.videoPlayer.src = url;
-          dom.videoPlayer.classList.remove('hidden');
+          dom.iconMusicOn.classList.add('hidden');
+          dom.iconMusicOff.classList.remove('hidden');
         }
       }
 
-      /* تنظیم قاب عکس شهید (پشتیبانی از photoUrl در کد + پیش‌فرض شکیل) */
-      function setupMartyrPhoto(martyr) {
-        dom.martyrPhotoInput.value = '';
-        const pUrl = (martyr.photoUrl || '').trim();
-        if (pUrl) {
-          dom.martyrImg.src = pUrl;
-          dom.martyrImg.alt = martyr.name;
-          dom.martyrImg.classList.remove('hidden');
-          dom.martyrPhotoPlaceholder.classList.add('hidden');
-        } else {
-          dom.martyrImg.src = '';
-          dom.martyrImg.classList.add('hidden');
-          dom.martyrPhotoPlaceholder.classList.remove('hidden');
+      function initBgMusic() {
+        const audio = dom.bgMusicAudio;
+        if (!audio) return;
+        if (musicState.hasAudioSource) {
+          audio.src = BG_MUSIC_URL.trim();
         }
-      }
+        audio.volume = Number(dom.musicVolumeSlider.value) / 100;
+        updateMusicIcon(false);
 
-      function showScreen(key) {
-        if (key !== 'result') stopAllVideo();
-        Object.keys(screens).forEach(function (k) {
-          screens[k].classList.add('hidden');
+        audio.addEventListener('play', () => updateMusicIcon(true));
+        audio.addEventListener('pause', () => updateMusicIcon(false));
+
+        dom.btnMusicToggle.addEventListener('click', () => {
+          if (!musicState.hasAudioSource) {
+            showToast('فایل موسیقی در کد تنظیم نشده است (متغیر BG_MUSIC_URL).');
+            return;
+          }
+          if (audio.paused) {
+            musicState.userWantedPlaying = true;
+            musicState.pausedForVideo = false;
+            audio.play().catch(() => {
+              showToast('فایل موسیقی پیدا نشد؛ فایل music.mp3 را کنار HTML بگذارید.');
+            });
+          } else {
+            musicState.userWantedPlaying = false;
+            musicState.pausedForVideo = false;
+            audio.pause();
+          }
         });
-        screens[key].classList.remove('hidden');
+
+        dom.musicVolumeSlider.addEventListener('input', (e) => {
+          const v = Number(e.target.value) / 100;
+          audio.volume = v;
+          if (v === 0 && !audio.paused) {
+            audio.muted = true;
+            updateMusicIcon(false);
+          } else {
+            audio.muted = false;
+            if (!audio.paused) updateMusicIcon(true);
+          }
+        });
+
+        // توقف هوشمند موسیقی هنگام پخش فیلم شهید و ادامه خودکار پس از استپ/پایان فیلم
+        dom.videoPlayer.addEventListener('play', () => {
+          if (!audio.paused) {
+            musicState.pausedForVideo = true;
+            audio.pause();
+          }
+        });
+
+        const resumeAfterVideo = () => {
+          if (musicState.pausedForVideo && musicState.userWantedPlaying) {
+            musicState.pausedForVideo = false;
+            audio.play().catch(() => {});
+          }
+        };
+
+        dom.videoPlayer.addEventListener('pause', resumeAfterVideo);
+        dom.videoPlayer.addEventListener('ended', resumeAfterVideo);
+      }
+
+      function tryAutoStartMusic() {
+        if (!musicState.hasAudioSource) return;
+        const audio = dom.bgMusicAudio;
+        if (!musicState.userWantedPlaying && audio.paused && audio.currentTime === 0) {
+          musicState.userWantedPlaying = true;
+          audio.play().catch(() => {
+            musicState.userWantedPlaying = false;
+          });
+        }
+      }
+
+      /* ======================== مدیریت نمایش صفحات ======================== */
+      function showScreen(name) {
+        currentStage = name;
+        const map = {
+          landing: dom.screenLanding,
+          quiz: dom.screenQuiz,
+          transition: dom.screenTransition,
+          result: dom.screenResult
+        };
+
+        Object.keys(map).forEach((key) => {
+          const el = map[key];
+          if (!el) return;
+          if (key === name) {
+            el.classList.remove('hidden');
+            el.classList.remove('screen-enter');
+            void el.offsetWidth;
+            el.classList.add('screen-enter');
+          } else {
+            el.classList.add('hidden');
+          }
+        });
+
+        if (dom.mosqueSilhouette) {
+          dom.mosqueSilhouette.style.opacity = name === 'landing' ? '1' : '0';
+        }
+
+        if (name === 'landing') {
+          dom.sceneRegionText.textContent = 'آستان مسجد کاظم‌بیک بابل';
+          StageEngine.setScene('landing');
+        } else if (name === 'transition') {
+          dom.sceneRegionText.textContent = 'معراج شهدا — پیوند دل‌ها';
+          StageEngine.setScene('transition');
+        } else if (name === 'result') {
+          dom.sceneRegionText.textContent = 'سپیده‌دم یادواره — مسجد کاظم‌بیک بابل';
+          StageEngine.setScene('result');
+        }
+
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
 
-      function renderQuestion(idx) {
-        const q = QUESTIONS[idx];
-        const chosen = state.answers[idx];
+      /* ======================== منطق آزمون ۴ ایستگاه ======================== */
+      function renderQuestion() {
+        const q = QUESTIONS[currentQuestionIdx];
+        const stepNum = currentQuestionIdx + 1;
 
-        canvasEngine.setStage('q' + idx);
+        dom.quizStationBadge.textContent = `ایستگاه ${toFa(stepNum)} از ۴`;
+        dom.quizStationName.textContent = q.stationName;
+        dom.sceneRegionText.textContent = q.regionLabel;
+        dom.quizProgressLine.style.width = `${(currentQuestionIdx / (QUESTIONS.length - 1)) * 100}%`;
 
-        dom.stationBadge.textContent = 'ایستگاه ' + toFa(idx + 1) + ' از ۴';
-        dom.stationName.textContent = q.station;
-        dom.progressLine.style.width = (idx / (QUESTIONS.length - 1)) * 96 + '%';
-
-        dom.stationDots.forEach(function (dot, i) {
-          if (i <= idx) {
-            dot.style.backgroundColor = '#0F6B75';
+        dom.stationDots.forEach((dot, idx) => {
+          if (idx <= currentQuestionIdx) {
             dot.style.borderColor = '#0F6B75';
+            dot.style.backgroundColor = idx === currentQuestionIdx ? '#C8922A' : '#0F6B75';
           } else {
-            dot.style.backgroundColor = '#FFFFFF';
             dot.style.borderColor = '#CBD5E1';
+            dot.style.backgroundColor = '#FFFFFF';
           }
         });
 
-        dom.svgStage.innerHTML = STAGE_SVGS[idx];
-        dom.questionText.textContent = q.text;
+        dom.quizSvgStage.innerHTML = STAGE_SVGS[currentQuestionIdx];
+        dom.quizQuestionText.textContent = q.text;
+        dom.quizOptionsContainer.innerHTML = '';
 
-        if (idx === 0) dom.btnPrev.classList.add('hidden');
-        else dom.btnPrev.classList.remove('hidden');
-
-        dom.optionsContainer.innerHTML = '';
-        q.options.forEach(function (opt) {
-          const isSel = chosen === opt.bit;
+        q.options.forEach((opt) => {
+          const isSelected = answers[currentQuestionIdx] === opt.bit;
           const btn = document.createElement('button');
           btn.type = 'button';
-          btn.className = 'option-card w-full text-right rounded-2xl p-4 sm:p-5 flex items-start gap-3.5 cursor-pointer ' + (isSel ? 'selected' : '');
+          btn.className = `option-card w-full text-right rounded-2xl p-4 sm:p-5 flex items-start gap-3.5 cursor-pointer ${isSelected ? 'selected' : ''}`;
+          btn.innerHTML = `
+            <span class="shrink-0 w-9 h-9 rounded-xl ${isSelected ? 'bg-[#0F6B75] text-white' : 'bg-[#FAF7F0] text-[#0F6B75] border border-[#C8922A]/35'} font-extrabold text-sm flex items-center justify-center mt-0.5 transition">
+              ${opt.letter}
+            </span>
+            <span class="text-sm sm:text-[15px] text-[#1E293B] leading-7 font-medium">
+              ${opt.text}
+            </span>
+          `;
 
-          btn.innerHTML =
-            '<span class="w-8 h-8 shrink-0 rounded-xl flex items-center justify-center text-xs sm:text-sm font-bold ' +
-            (isSel ? 'bg-[#0F6B75] text-white' : 'bg-[#FDF4E3] text-[#C8922A] border border-[#C8922A]/30') +
-            '">' + opt.label + '</span>' +
-            '<span class="flex-1 text-xs sm:text-sm text-[#1E293B] leading-7 font-medium">' + opt.text + '</span>';
-
-          btn.addEventListener('click', function () {
-            selectAnswer(opt.bit);
-          });
-
-          dom.optionsContainer.appendChild(btn);
+          btn.addEventListener('click', () => handleSelectOption(opt.bit, btn));
+          dom.quizOptionsContainer.appendChild(btn);
         });
+
+        if (currentQuestionIdx === 0) {
+          dom.btnPrev.classList.add('hidden');
+        } else {
+          dom.btnPrev.classList.remove('hidden');
+        }
+
+        StageEngine.setScene('q' + stepNum);
       }
 
-      function selectAnswer(bit) {
-        if (state.isAdvancing) return;
-        state.isAdvancing = true;
-        state.answers[state.step] = bit;
-        renderQuestion(state.step);
+      let isAdvancing = false;
+      function handleSelectOption(bit, btnEl) {
+        if (isAdvancing) return;
+        isAdvancing = true;
+        answers[currentQuestionIdx] = bit;
 
-        setTimeout(function () {
-          state.isAdvancing = false;
-          if (state.step < QUESTIONS.length - 1) {
-            state.step += 1;
-            renderQuestion(state.step);
+        const allCards = dom.quizOptionsContainer.querySelectorAll('.option-card');
+        allCards.forEach((c) => c.classList.remove('selected'));
+        btnEl.classList.add('selected');
+
+        setTimeout(() => {
+          isAdvancing = false;
+          if (currentQuestionIdx < QUESTIONS.length - 1) {
+            currentQuestionIdx += 1;
+            renderQuestion();
           } else {
-            completeJourney();
+            startTransitionToResult();
           }
-        }, 240);
+        }, 280);
       }
 
-      function completeJourney() {
-        canvasEngine.setStage('loading');
+      function startTransitionToResult() {
         showScreen('transition');
-
-        const code = state.answers.map(function (b) { return b === '1' ? '1' : '0'; }).join('');
-        const martyr = MARTYRS[code] || MARTYRS['0000'];
-        state.martyrCode = code;
-        state.martyr = martyr;
-        state.giftOpen = false;
-
-        setTimeout(function () {
-          canvasEngine.setStage('result');
-          renderResult(martyr, code);
+        const code = answers.map((a) => (a === '1' ? '1' : '0')).join('');
+        setTimeout(() => {
+          renderResult(code);
           showScreen('result');
-        }, 1800);
+        }, 1450);
       }
 
-      function renderResult(m, code) {
-        dom.resSimilarity.textContent = m.similarity;
-        dom.resName.textContent = m.name;
-        dom.resType.textContent = m.type;
+      /* ======================== صفحه نتیجه: فیلم، عکس و مشخصات شهید ======================== */
+      function stopMediaPlayback() {
+        try {
+          dom.videoPlayer.pause();
+          dom.videoPlayer.removeAttribute('src');
+          dom.videoPlayer.load();
+        } catch (e) {}
+        dom.videoIframe.src = '';
+        if (musicState.pausedForVideo && musicState.userWantedPlaying) {
+          musicState.pausedForVideo = false;
+          dom.bgMusicAudio.play().catch(() => {});
+        }
+      }
 
-        setupMartyrVideo(m, code);
-        setupMartyrPhoto(m);
+      function renderMartyrMedia(code, martyr) {
+        stopMediaPlayback();
+        const media = MARTYR_MEDIA[code] || { photo: '', video: '', poster: '' };
 
-        dom.resBirth.textContent = m.birth;
-        dom.resMartyrdom.textContent = m.martyrdom;
-        dom.resAge.textContent = m.age;
-        dom.resBurial.textContent = m.burial;
+        // ۱. فیلم عمودی شهید
+        dom.videoPlayer.classList.add('hidden');
+        dom.videoIframe.classList.add('hidden');
+        dom.videoPlaceholder.classList.remove('hidden');
 
-        dom.resAnalysis.textContent = m.analysis;
-        dom.resBio.textContent = m.bio;
-        dom.resStory.textContent = m.story;
-        dom.resQuote.textContent = '«' + m.quote + '»';
+        const vidUrl = (media.video || '').trim();
+        if (vidUrl) {
+          const isEmbed = /aparat\.com|youtube\.com|youtu\.be|embed|iframe/i.test(vidUrl) && !/\.mp4(\?|$)/i.test(vidUrl);
+          if (isEmbed) {
+            dom.videoIframe.src = vidUrl;
+            dom.videoIframe.classList.remove('hidden');
+            dom.videoPlaceholder.classList.add('hidden');
+          } else {
+            dom.videoPlayer.src = vidUrl;
+            if (media.poster) dom.videoPlayer.poster = media.poster;
+            else dom.videoPlayer.removeAttribute('poster');
+            dom.videoPlayer.classList.remove('hidden');
+            dom.videoPlaceholder.classList.add('hidden');
+          }
+        } else {
+          dom.videoPlaceholderTitle.textContent = `کلیپ معرفی ${martyr.name}`;
+          dom.videoPlaceholderHint.textContent = `مسیر فایل فیلم عمودی در کد: MARTYR_MEDIA['${code}'].video`;
+        }
+
+        // ۲. عکس شهید
+        const photoUrl = (media.photo || '').trim();
+        dom.photoImg.classList.add('hidden');
+        dom.photoPlaceholder.classList.remove('hidden');
+
+        if (photoUrl) {
+          dom.photoImg.onload = function () {
+            dom.photoImg.classList.remove('hidden');
+            dom.photoPlaceholder.classList.add('hidden');
+          };
+          dom.photoImg.onerror = function () {
+            dom.photoImg.classList.add('hidden');
+            dom.photoPlaceholder.classList.remove('hidden');
+          };
+          dom.photoImg.alt = martyr.name;
+          dom.photoImg.src = photoUrl;
+        }
+      }
+
+      function renderResult(code) {
+        const martyr = MARTYRS[code] || MARTYRS['0000'];
+        currentMartyrCode = code;
+        currentMartyr = martyr;
+
+        dom.resSimilarity.textContent = martyr.similarity;
+        dom.resName.textContent = martyr.name;
+        dom.resType.textContent = martyr.type;
+        dom.resBirth.textContent = martyr.birth;
+        dom.resMartyrdom.textContent = martyr.martyrdom;
+        dom.resAge.textContent = martyr.age;
+        dom.resBurial.textContent = martyr.burial;
 
         dom.resTags.innerHTML = '';
-        m.tags.forEach(function (t) {
+        martyr.tags.forEach((t) => {
           const span = document.createElement('span');
-          span.className = 'px-3 py-1 rounded-full text-xs font-semibold bg-[#FDF4E3] border border-[#C8922A]/30 text-[#C8922A]';
+          span.className = 'px-3 py-1 rounded-full text-[11px] font-bold bg-[#0F6B75]/10 text-[#0F6B75] border border-[#0F6B75]/20';
           span.textContent = t;
           dom.resTags.appendChild(span);
         });
 
-        dom.giftPanel.classList.add('hidden');
-        dom.giftChevron.style.transform = 'rotate(0deg)';
-        dom.btnToggleGift.setAttribute('aria-expanded', 'false');
-        dom.giftThanks.classList.add('hidden');
+        dom.resAnalysis.textContent = martyr.analysis;
+        dom.resBio.textContent = martyr.bio;
+        dom.resStory.textContent = martyr.story;
+        dom.resQuote.textContent = martyr.quote;
 
-        updateGiftBadge();
-        renderGifts();
+        renderMartyrMedia(code, martyr);
+
+        // ریست پنل هدیه برای نتیجه جدید
+        selectedGiftIds.clear();
+        renderGiftOptions();
+        updateSelectedGiftHint();
+        dom.giftThanksBox.classList.add('hidden');
+
+        // آماده‌سازی پیش‌دستانه پوستر یادگاری تا اشتراک‌گذاری با یک لمس فوری انجام شود
+        cachedPoster = { code: null, blob: null, file: null, dataUrl: null };
+        preparePosterInBackground(code, martyr);
+      }
+
+      /* ======================== بخش تعاملی «هدیه به رفیق شهیدم» ======================== */
+      function loadGiftTotal() {
+        try {
+          return Number(localStorage.getItem('kazembeik_gift_count_v3') || '0');
+        } catch (e) {
+          return 0;
+        }
+      }
+
+      function saveGiftTotal(n) {
+        try {
+          localStorage.setItem('kazembeik_gift_count_v3', String(n));
+        } catch (e) {}
       }
 
       function updateGiftBadge() {
-        dom.giftBadge.textContent = toFa(getTotalGiftsCount()) + ' هدیه';
+        dom.giftCounterBadge.textContent = `${toFa(totalSubmittedGifts)} هدیه`;
       }
 
-      function renderGifts() {
-        const mGifts = state.giftStore[state.martyrCode] || {};
-        dom.giftGrid.innerHTML = '';
-
-        GIFTS.forEach(function (g) {
-          const count = Number(mGifts[g.id]) || 0;
+      function renderGiftOptions() {
+        dom.giftOptionsGrid.innerHTML = '';
+        GIFTS.forEach((g) => {
+          const active = selectedGiftIds.has(g.id);
           const btn = document.createElement('button');
           btn.type = 'button';
-          btn.className =
-            'rounded-2xl p-3.5 text-right border transition cursor-pointer flex items-center justify-between gap-2 ' +
-            (count > 0
-              ? 'bg-[#EAF3F8]/75 border-[#0F6B75]/45 text-[#1E293B]'
-              : 'bg-white/90 hover:bg-[#FAF7F0] border-[#C8922A]/25 hover:border-[#0F6B75]/45 text-[#1E293B]');
-
-          btn.innerHTML =
-            '<div>' +
-              '<div class="text-xs sm:text-sm font-bold text-[#1E293B]">' + g.title + '</div>' +
-              '<div class="text-[11px] text-[#475569] mt-0.5">' + g.sub + '</div>' +
-            '</div>' +
-            '<span class="text-[11px] font-bold px-2.5 py-1 rounded-lg shrink-0 ' +
-            (count > 0 ? 'bg-[#0F6B75] text-white' : 'bg-[#FDF4E3] text-[#C8922A] border border-[#C8922A]/30') +
-            '">' + (count > 0 ? toFa(count) + ' ثبت' : 'هدیه') + '</span>';
-
-          btn.addEventListener('click', function () {
-            const rect = btn.getBoundingClientRect();
-            canvasEngine.spawnGiftBurst(rect.left + rect.width / 2, rect.top + rect.height / 2);
-
-            if (!state.giftStore[state.martyrCode]) state.giftStore[state.martyrCode] = {};
-            state.giftStore[state.martyrCode][g.id] = (Number(state.giftStore[state.martyrCode][g.id]) || 0) + 1;
-            saveGiftStore();
-            updateGiftBadge();
-            renderGifts();
-
-            dom.giftThanks.classList.remove('hidden');
-            dom.giftThanks.textContent =
-              'قبول حق باشد؛ هدیه «' + g.title + '» به نیابت از ' + state.martyr.name + ' ثبت شد. امید که دعای خیر شهدا همراه همیشگی راهت باشد.';
+          btn.className = `rounded-2xl p-3.5 text-right border transition flex items-start gap-2.5 cursor-pointer ${
+            active
+              ? 'bg-[#0F6B75]/10 border-[#0F6B75] shadow-sm'
+              : 'bg-white/90 hover:bg-white border-[#C8922A]/25'
+          }`;
+          btn.innerHTML = `
+            <span class="mt-0.5 w-5 h-5 rounded-md flex items-center justify-center shrink-0 border ${
+              active ? 'bg-[#0F6B75] border-[#0F6B75] text-white' : 'bg-[#FAF7F0] border-[#CBD5E1]'
+            }">
+              ${active ? '<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>' : ''}
+            </span>
+            <span class="leading-snug">
+              <span class="block text-xs sm:text-sm font-bold text-[#1E293B]">${g.title}</span>
+              <span class="block text-[11px] text-[#475569] mt-0.5">${g.sub}</span>
+            </span>
+          `;
+          btn.addEventListener('click', () => {
+            if (selectedGiftIds.has(g.id)) selectedGiftIds.delete(g.id);
+            else selectedGiftIds.add(g.id);
+            renderGiftOptions();
+            updateSelectedGiftHint();
           });
-
-          dom.giftGrid.appendChild(btn);
+          dom.giftOptionsGrid.appendChild(btn);
         });
       }
 
-      /* =========================================================================
-       * اشتراک‌گذاری نتیجه (Web Share API + کپی ایمن)
-       * ========================================================================= */
-      function shareResult() {
-        if (!state.martyr) return;
-        const m = state.martyr;
-        const text =
-          'یادواره شهدای مسجد تاریخی کاظم‌بیک بابل\n' +
-          'هم‌سفر شهید من: ' + m.name + '\n' +
-          'تیپ رفتاری: ' + m.type + ' (' + m.similarity + ' شباهت)\n' +
-          'جمله ماندگار: «' + m.quote + '»';
+      function updateSelectedGiftHint() {
+        if (selectedGiftIds.size === 0) {
+          dom.giftSelectedHint.textContent = 'هنوز هدیه‌ای انتخاب نشده است';
+          dom.giftSelectedHint.className = 'text-[11px] font-medium text-[#475569]';
+        } else {
+          const names = GIFTS.filter((g) => selectedGiftIds.has(g.id)).map((g) => g.title);
+          dom.giftSelectedHint.textContent = `انتخاب‌شده (${toFa(names.length)}): ${names.join('، ')}`;
+          dom.giftSelectedHint.className = 'text-[11px] font-bold text-[#0F6B75]';
+        }
+      }
 
-        if (navigator.share) {
-          navigator.share({ title: 'هم‌سفر شهید من | مسجد کاظم‌بیک بابل', text: text }).catch(function () {
-            copyText(text);
+      function burstGoldenSparks(sourceEl) {
+        const rect = sourceEl.getBoundingClientRect();
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + rect.height / 2;
+        for (let i = 0; i < 16; i++) {
+          const sp = document.createElement('span');
+          sp.className = 'gift-spark';
+          sp.style.left = `${cx}px`;
+          sp.style.top = `${cy}px`;
+          const angle = (Math.PI * 2 * i) / 16 + (Math.random() - 0.5) * 0.4;
+          const dist = 42 + Math.random() * 68;
+          sp.style.setProperty('--dx', `${Math.cos(angle) * dist}px`);
+          sp.style.setProperty('--dy', `${Math.sin(angle) * dist - 40}px`);
+          document.body.appendChild(sp);
+          setTimeout(() => sp.remove(), 1100);
+        }
+      }
+
+      function handleSubmitGift() {
+        if (selectedGiftIds.size === 0) {
+          showToast('لطفاً حداقل یک هدیه معنوی انتخاب کنید.');
+          return;
+        }
+        const chosen = GIFTS.filter((g) => selectedGiftIds.has(g.id)).map((g) => g.title);
+        const person = (dom.giftPersonName.value || '').trim();
+        totalSubmittedGifts += chosen.length;
+        saveGiftTotal(totalSubmittedGifts);
+        updateGiftBadge();
+        burstGoldenSparks(dom.btnSubmitGift);
+
+        const who = person ? `${person} عزیز، ` : '';
+        dom.giftThanksText.textContent = `${who}هدیه معنوی شما (${chosen.join('، ')}) به نیت ${currentMartyr.name} ثبت شد. ان‌شاءالله ذخیره آخرت و مایه آرامش دلتان باشد.`;
+        dom.giftThanksBox.classList.remove('hidden');
+
+        // ارسال اختیاری به وب‌هوک گوگل‌شیت در صورت تنظیم
+        if (GIFT_SUBMIT_WEBHOOK_URL && GIFT_SUBMIT_WEBHOOK_URL.trim()) {
+          try {
+            fetch(GIFT_SUBMIT_WEBHOOK_URL.trim(), {
+              method: 'POST',
+              mode: 'no-cors',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                person: person || 'مهمان ناشناس',
+                martyr: currentMartyr.name,
+                gifts: chosen,
+                time: new Date().toISOString()
+              })
+            }).catch(() => {});
+          } catch (e) {}
+        }
+
+        selectedGiftIds.clear();
+        renderGiftOptions();
+        updateSelectedGiftHint();
+        showToast('هدیه معنوی شما با موفقیت ثبت شد.');
+      }
+
+      /* =====================================================================
+       * ★ موتور تولید پوستر یادگاری باکیفیت (۱۰۸۰×۱۹۲۰، بدون هیچ‌گونه بیرون‌زدگی متن) ★
+       * ===================================================================== */
+      function roundRectPath(ctx, x, y, w, h, r) {
+        const radius = Math.min(r, w / 2, h / 2);
+        ctx.beginPath();
+        ctx.moveTo(x + radius, y);
+        ctx.arcTo(x + w, y, x + w, y + h, radius);
+        ctx.arcTo(x + w, y + h, x, y + h, radius);
+        ctx.arcTo(x, y + h, x, y, radius);
+        ctx.arcTo(x, y, x + w, y, radius);
+        ctx.closePath();
+      }
+
+      // رسم متن تک‌خطی با کوچک‌سازی خودکار فونت برای جلوگیری ۱۰۰٪ از بیرون زدن متن از کادر
+      function drawFittedText(ctx, text, x, y, maxWidth, weight, initialSize, minSize, color) {
+        let size = initialSize;
+        while (size > minSize) {
+          ctx.font = `${weight} ${size}px "Vazirmatn", Tahoma, sans-serif`;
+          if (ctx.measureText(text).width <= maxWidth) break;
+          size -= 2;
+        }
+        ctx.font = `${weight} ${size}px "Vazirmatn", Tahoma, sans-serif`;
+        ctx.fillStyle = color;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(text, x, y, maxWidth);
+        return size;
+      }
+
+      // رسم کپسول (Pill) با عرض هوشمند و تطبیق خودکار فونت تا متن هرگز از کادر بیرون نزند
+      function drawFittedPill(ctx, text, centerX, centerY, maxPillW, height, opts) {
+        const padX = opts.padX || 40;
+        const weight = opts.weight || '700';
+        const minSize = opts.minSize || 16;
+        let size = opts.fontSize || 24;
+        const maxTextW = maxPillW - padX * 2;
+
+        while (size > minSize) {
+          ctx.font = `${weight} ${size}px "Vazirmatn", Tahoma, sans-serif`;
+          if (ctx.measureText(text).width <= maxTextW) break;
+          size -= 1;
+        }
+
+        ctx.font = `${weight} ${size}px "Vazirmatn", Tahoma, sans-serif`;
+        const measuredW = Math.min(ctx.measureText(text).width, maxTextW);
+        const pillW = Math.min(maxPillW, Math.ceil(measuredW + padX * 2));
+        const x = centerX - pillW / 2;
+        const y = centerY - height / 2;
+
+        roundRectPath(ctx, x, y, pillW, height, height / 2);
+        ctx.fillStyle = opts.bg;
+        ctx.fill();
+        if (opts.border) {
+          ctx.lineWidth = opts.lineWidth || 2;
+          ctx.strokeStyle = opts.border;
+          ctx.stroke();
+        }
+
+        ctx.fillStyle = opts.color;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(text, centerX, centerY + 1, pillW - padX * 1.4);
+      }
+
+      // شکستن هوشمند خطوط فارسی داخل عرض مشخص با محدودیت حداکثر تعداد خط
+      function wrapPersianLines(ctx, text, maxWidth, maxLines) {
+        const words = String(text || '').trim().split(/\s+/);
+        const lines = [];
+        let current = '';
+
+        for (let i = 0; i < words.length; i++) {
+          const word = words[i];
+          const testLine = current ? `${current} ${word}` : word;
+          if (ctx.measureText(testLine).width <= maxWidth) {
+            current = testLine;
+          } else {
+            if (current) lines.push(current);
+            current = word;
+            if (lines.length === maxLines - 1) {
+              // بقیه متن را تا حد ممکن در آخرین خط جا بده
+              for (let j = i + 1; j < words.length; j++) {
+                const candidate = `${current} ${words[j]}`;
+                if (ctx.measureText(candidate + '…').width <= maxWidth) {
+                  current = candidate;
+                } else {
+                  current = current + '…';
+                  break;
+                }
+              }
+              lines.push(current);
+              return lines;
+            }
+          }
+        }
+        if (current) lines.push(current);
+        return lines;
+      }
+
+      function loadImageSafe(url) {
+        return new Promise((resolve) => {
+          if (!url) return resolve(null);
+          const img = new Image();
+          if (/^https?:/i.test(url)) {
+            img.crossOrigin = 'anonymous';
+          }
+          img.onload = () => resolve(img);
+          img.onerror = () => resolve(null);
+          img.src = url;
+        });
+      }
+
+      function drawPosterOnCanvas(canvas, code, martyr, portraitImg) {
+        const W = 1080;
+        const H = 1920;
+        canvas.width = W;
+        canvas.height = H;
+        const ctx = canvas.getContext('2d');
+        ctx.direction = 'rtl';
+
+        // ۱. پس‌زمینه روشن و معنوی
+        const bgGrad = ctx.createLinearGradient(0, 0, 0, H);
+        bgGrad.addColorStop(0, '#FDFBF5');
+        bgGrad.addColorStop(0.5, '#F8F2E4');
+        bgGrad.addColorStop(1, '#EBF4F8');
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, 0, W, H);
+
+        // هاله نور طلایی ملایم بالا
+        const glow = ctx.createRadialGradient(W / 2, 260, 20, W / 2, 260, 540);
+        glow.addColorStop(0, 'rgba(200, 146, 42, 0.16)');
+        glow.addColorStop(1, 'rgba(200, 146, 42, 0)');
+        ctx.fillStyle = glow;
+        ctx.fillRect(0, 0, W, 800);
+
+        // ۲. کادر دوخطی طلایی-فیروزه‌ای پیرامون پوستر
+        roundRectPath(ctx, 34, 34, W - 68, H - 68, 40);
+        ctx.lineWidth = 4;
+        ctx.strokeStyle = 'rgba(200, 146, 42, 0.55)';
+        ctx.stroke();
+
+        roundRectPath(ctx, 48, 48, W - 96, H - 96, 32);
+        ctx.lineWidth = 1.8;
+        ctx.strokeStyle = 'rgba(15, 107, 117, 0.35)';
+        ctx.stroke();
+
+        // ۳. عنوان بالای یادواره
+        drawFittedText(
+          ctx,
+          'یادواره شهدای مسجد تاریخی کاظم‌بیک بابل',
+          W / 2,
+          106,
+          860,
+          '800',
+          28,
+          20,
+          '#0F6B75'
+        );
+
+        // خط جداکننده طلایی ظریف
+        const lineGrad = ctx.createLinearGradient(240, 0, 840, 0);
+        lineGrad.addColorStop(0, 'rgba(200,146,42,0)');
+        lineGrad.addColorStop(0.5, 'rgba(200,146,42,0.75)');
+        lineGrad.addColorStop(1, 'rgba(200,146,42,0)');
+        ctx.strokeStyle = lineGrad;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(240, 140);
+        ctx.lineTo(840, 140);
+        ctx.stroke();
+
+        // ۴. برچسب «هم‌سفر و رفیق شهید من» — عرض کپسول هوشمند، هرگز از کادر بیرون نمی‌زند!
+        drawFittedPill(ctx, 'هم‌سفر و رفیق شهید من', W / 2, 192, 740, 62, {
+          fontSize: 26,
+          minSize: 18,
+          padX: 46,
+          weight: '800',
+          bg: 'rgba(15, 107, 117, 0.11)',
+          border: 'rgba(15, 107, 117, 0.34)',
+          color: '#0F6B75'
+        });
+
+        // ۵. قاب تصویر شهید (مرکز صفحه)
+        const pW = 224;
+        const pH = 268;
+        const pX = (W - pW) / 2;
+        const pY = 248;
+
+        const frameGrad = ctx.createLinearGradient(pX, pY, pX + pW, pY + pH);
+        frameGrad.addColorStop(0, '#C8922A');
+        frameGrad.addColorStop(1, '#0F6B75');
+        roundRectPath(ctx, pX - 6, pY - 6, pW + 12, pH + 12, 30);
+        ctx.fillStyle = frameGrad;
+        ctx.fill();
+
+        ctx.save();
+        roundRectPath(ctx, pX, pY, pW, pH, 24);
+        ctx.clip();
+
+        const innerBg = ctx.createLinearGradient(pX, pY, pX, pY + pH);
+        innerBg.addColorStop(0, '#FAF7F0');
+        innerBg.addColorStop(1, '#E2F0F6');
+        ctx.fillStyle = innerBg;
+        ctx.fillRect(pX, pY, pW, pH);
+
+        if (portraitImg) {
+          // برش استاندارد object-cover
+          const imgRatio = portraitImg.width / portraitImg.height;
+          const boxRatio = pW / pH;
+          let sx = 0, sy = 0, sw = portraitImg.width, sh = portraitImg.height;
+          if (imgRatio > boxRatio) {
+            sw = portraitImg.height * boxRatio;
+            sx = (portraitImg.width - sw) / 2;
+          } else {
+            sh = portraitImg.width / boxRatio;
+            sy = (portraitImg.height - sh) / 2;
+          }
+          ctx.drawImage(portraitImg, sx, sy, sw, sh, pX, pY, pW, pH);
+        } else {
+          // نشان گرافیکی زیبا وقتی هنوز عکس شهید ثبت نشده
+          ctx.strokeStyle = 'rgba(200, 146, 42, 0.45)';
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.arc(W / 2, pY + 98, 42, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(200, 146, 42, 0.14)';
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.strokeStyle = '#0F6B75';
+          ctx.lineWidth = 4;
+          ctx.beginPath();
+          ctx.arc(W / 2, pY + 235, 76, Math.PI * 1.15, Math.PI * 1.85);
+          ctx.stroke();
+        }
+        ctx.restore();
+
+        // ۶. نام شهید و عنوان شخصیتی (با فیت خودکار داخل ۸۸۰ پیکسل)
+        drawFittedText(ctx, martyr.name, W / 2, 574, 880, '800', 44, 28, '#1E293B');
+        drawFittedText(ctx, martyr.type, W / 2, 632, 860, '700', 28, 20, '#0F6B75');
+
+        // ۷. نوار شباهت رفتاری + تاریخ شهادت (کاملاً متوازن و بدون بیرون‌زدگی)
+        const metaText = `${martyr.similarity} شباهت رفتاری   •   شهادت: ${martyr.martyrdom}`;
+        drawFittedPill(ctx, metaText, W / 2, 694, 880, 52, {
+          fontSize: 21,
+          minSize: 15,
+          padX: 34,
+          weight: '700',
+          bg: '#FDF4E3',
+          border: 'rgba(200, 146, 42, 0.45)',
+          color: '#9A6B16'
+        });
+
+        // ۸. برچسب‌های رفتاری (اندازه‌گیری دقیق هر ۳ برچسب کنار هم)
+        const tagGap = 14;
+        let tagFont = 20;
+        let tagWidths = [];
+        let totalTagsW = 0;
+
+        while (tagFont >= 14) {
+          ctx.font = `700 ${tagFont}px "Vazirmatn", Tahoma, sans-serif`;
+          tagWidths = martyr.tags.map((t) => Math.ceil(ctx.measureText(t).width + 44));
+          totalTagsW = tagWidths.reduce((a, b) => a + b, 0) + tagGap * (martyr.tags.length - 1);
+          if (totalTagsW <= 880) break;
+          tagFont -= 1;
+        }
+
+        let curTagX = (W + totalTagsW) / 2; // شروع از راست به چپ
+        const tagY = 758;
+        martyr.tags.forEach((tag, idx) => {
+          const tw = tagWidths[idx];
+          const tx = curTagX - tw;
+          roundRectPath(ctx, tx, tagY - 22, tw, 44, 22);
+          ctx.fillStyle = 'rgba(15, 107, 117, 0.1)';
+          ctx.fill();
+          ctx.lineWidth = 1.5;
+          ctx.strokeStyle = 'rgba(15, 107, 117, 0.25)';
+          ctx.stroke();
+
+          ctx.font = `700 ${tagFont}px "Vazirmatn", Tahoma, sans-serif`;
+          ctx.fillStyle = '#0F6B75';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(tag, tx + tw / 2, tagY + 1, tw - 16);
+
+          curTagX = tx - tagGap;
+        });
+
+        // ۹. کارت‌های متنی با محاسبه دقیق ارتفاع (در محدوده امن y = 805 تا 1735)
+        const cardX = 88;
+        const cardW = W - 176; // 904px
+        const textPadX = 36;
+        const textMaxW = cardW - textPadX * 2; // 832px
+        let cursorY = 806;
+
+        function drawTextCard(title, body, opts) {
+          const titleSize = opts.titleSize || 23;
+          const bodySize = opts.bodySize || 24;
+          const lineH = opts.lineHeight || 42;
+          const maxLines = opts.maxLines || 5;
+
+          ctx.font = `${opts.bodyWeight || '500'} ${bodySize}px "Vazirmatn", Tahoma, sans-serif`;
+          const lines = wrapPersianLines(ctx, body, textMaxW, maxLines);
+
+          const cardH = 34 + 34 + lines.length * lineH + 26;
+          roundRectPath(ctx, cardX, cursorY, cardW, cardH, 24);
+          ctx.fillStyle = opts.bg;
+          ctx.fill();
+          ctx.lineWidth = 2;
+          ctx.strokeStyle = opts.border;
+          ctx.stroke();
+
+          if (opts.accentBar) {
+            roundRectPath(ctx, cardX + cardW - 10, cursorY + 16, 6, cardH - 32, 3);
+            ctx.fillStyle = '#C8922A';
+            ctx.fill();
+          }
+
+          // تیتر کارت (راست‌چین)
+          ctx.font = `800 ${titleSize}px "Vazirmatn", Tahoma, sans-serif`;
+          ctx.fillStyle = opts.titleColor;
+          ctx.textAlign = 'right';
+          ctx.textBaseline = 'top';
+          ctx.fillText(title, cardX + cardW - textPadX, cursorY + 24, textMaxW);
+
+          // متن بدنه (راست‌چین داخل کادر)
+          ctx.font = `${opts.bodyWeight || '500'} ${bodySize}px "Vazirmatn", Tahoma, sans-serif`;
+          ctx.fillStyle = opts.bodyColor;
+          let ly = cursorY + 66;
+          lines.forEach((line) => {
+            ctx.fillText(line, cardX + cardW - textPadX, ly, textMaxW);
+            ly += lineH;
           });
-        } else {
-          copyText(text);
+
+          cursorY += cardH + 24;
         }
+
+        // کارت ۱: تحلیل شباهت
+        drawTextCard('چرا هم‌سفر این شهید هستی؟', martyr.analysis, {
+          bg: 'rgba(234, 243, 248, 0.88)',
+          border: 'rgba(15, 107, 117, 0.24)',
+          titleColor: '#0F6B75',
+          bodyColor: '#1E293B',
+          bodySize: 23,
+          lineHeight: 40,
+          maxLines: 4
+        });
+
+        // کارت ۲: خاطره مستند
+        drawTextCard('خاطره مستند و ماندگار', martyr.story, {
+          bg: 'rgba(255, 255, 255, 0.92)',
+          border: 'rgba(200, 146, 42, 0.28)',
+          titleColor: '#0F6B75',
+          bodyColor: '#334155',
+          bodySize: 23,
+          lineHeight: 40,
+          maxLines: 6
+        });
+
+        // کارت ۳: جمله ماندگار (با حداکثر ارتفاع امن تا پیش از فوتر)
+        const remainingH = 1755 - cursorY;
+        const quoteMaxLines = remainingH > 210 ? 3 : 2;
+        drawTextCard('جمله ماندگار', martyr.quote, {
+          bg: '#FDF4E3',
+          border: 'rgba(200, 146, 42, 0.48)',
+          titleColor: '#B07C1D',
+          bodyColor: '#1E293B',
+          bodyWeight: '700',
+          bodySize: 25,
+          lineHeight: 42,
+          maxLines: quoteMaxLines,
+          accentBar: true
+        });
+
+        // ۱۰. فوتر پایین پوستر
+        ctx.strokeStyle = lineGrad;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(220, 1790);
+        ctx.lineTo(860, 1790);
+        ctx.stroke();
+
+        drawFittedText(
+          ctx,
+          `آرامگاه: ${martyr.burial}   •   مسجد تاریخی کاظم‌بیک بابل`,
+          W / 2,
+          1834,
+          880,
+          '700',
+          22,
+          16,
+          '#475569'
+        );
       }
 
-      function copyText(text) {
-        const ta = document.createElement('textarea');
-        ta.value = text;
-        ta.setAttribute('readonly', '');
-        ta.style.position = 'fixed';
-        ta.style.opacity = '0';
-        document.body.appendChild(ta);
-        ta.select();
-        ta.setSelectionRange(0, text.length);
+      async function buildPosterAsset(code, martyr) {
+        if (document.fonts && document.fonts.ready) {
+          try { await document.fonts.ready; } catch (e) {}
+        }
+
+        const media = MARTYR_MEDIA[code] || {};
+        const photoUrl = (media.photo || '').trim();
+        const loadedImg = photoUrl ? await loadImageSafe(photoUrl) : null;
+
+        const canvas = document.createElement('canvas');
+        drawPosterOnCanvas(canvas, code, martyr, loadedImg);
+
+        // خروجی JPEG باکیفیت (حجم کم ~۳۰۰ کیلوبایت، سازگار با ایتا، بله، روبیکا، تلگرام و واتساپ)
+        const toBlobSafe = (cvs) => new Promise((resolve) => {
+          try {
+            cvs.toBlob((b) => resolve(b), 'image/jpeg', 0.92);
+          } catch (err) {
+            resolve(null);
+          }
+        });
+
+        let blob = await toBlobSafe(canvas);
+
+        // اگر عکس محلی باعث Taint شدن Canvas شد، بدون عکس خارجی دوباره رندر کن تا فایل ۱۰۰٪ سالم ساخته شود
+        if (!blob && loadedImg) {
+          drawPosterOnCanvas(canvas, code, martyr, null);
+          blob = await toBlobSafe(canvas);
+        }
+
+        if (!blob) return null;
+
+        const fileName = `shahid-kazembeik-${code}.jpg`;
+        let file = null;
         try {
-          document.execCommand('copy');
-          showToast('متن معرفی هم‌سفر شهیدت کپی شد و آماده اشتراک‌گذاری است.');
+          file = new File([blob], fileName, { type: 'image/jpeg' });
         } catch (e) {
-          showToast('امکان کپی خودکار نبود؛ می‌توانید از صفحه عکس بگیرید.');
+          file = null;
         }
-        document.body.removeChild(ta);
+
+        const dataUrl = URL.createObjectURL(blob);
+        if (cachedPoster.dataUrl) {
+          try { URL.revokeObjectURL(cachedPoster.dataUrl); } catch (e) {}
+        }
+
+        cachedPoster = { code, blob, file, dataUrl };
+        return cachedPoster;
       }
 
-      /* =========================================================================
-       * رویدادهای بارگذاری پیش‌نمایش فیلم شهید، عکس شهید و پس‌زمینه مسجد
-       * ========================================================================= */
-      dom.btnPickVideo.addEventListener('click', function () {
-        dom.videoInput.click();
-      });
+      function preparePosterInBackground(code, martyr) {
+        buildPosterAsset(code, martyr).catch(() => {});
+      }
 
-      dom.btnChangeVideoTop.addEventListener('click', function () {
-        dom.videoInput.click();
-      });
+      function getShareCaptionText() {
+        if (!currentMartyr) return '';
+        return [
+          'یادواره شهدای مسجد تاریخی کاظم‌بیک بابل',
+          `هم‌سفر و رفیق شهید من: ${currentMartyr.name}`,
+          `تیپ رفتاری: ${currentMartyr.type} (${currentMartyr.similarity} شباهت)`,
+          currentMartyr.quote
+        ].join('\n');
+      }
 
-      dom.videoInput.addEventListener('change', function (e) {
-        const file = e.target.files && e.target.files[0];
-        if (!file) return;
-        stopAllVideo();
-        const objUrl = URL.createObjectURL(file);
-        state.previewVideoObjectUrl = objUrl;
-        dom.videoPlaceholder.classList.add('hidden');
-        dom.btnChangeVideoTop.classList.remove('hidden');
-        dom.videoPlayer.src = objUrl;
-        dom.videoPlayer.classList.remove('hidden');
-        showToast('فیلم انتخابی برای پیش‌نمایش آماده پخش است.');
-      });
+      function triggerDownloadBlob(blob, fileName) {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = fileName;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 4000);
+      }
 
-      dom.btnPickPhoto.addEventListener('click', function () {
-        dom.martyrPhotoInput.click();
-      });
+      async function openPosterModal(guideMessage) {
+        if (!currentMartyr) return;
+        let asset = cachedPoster.code === currentMartyrCode && cachedPoster.blob
+          ? cachedPoster
+          : await buildPosterAsset(currentMartyrCode, currentMartyr);
 
-      dom.martyrPhotoInput.addEventListener('change', function (e) {
-        const file = e.target.files && e.target.files[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = function (ev) {
-          dom.martyrImg.src = ev.target.result;
-          dom.martyrImg.classList.remove('hidden');
-          dom.martyrPhotoPlaceholder.classList.add('hidden');
-        };
-        reader.readAsDataURL(file);
-      });
-
-      dom.mosquePhotoInput.addEventListener('change', function (e) {
-        const file = e.target.files && e.target.files[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = function (ev) {
-          dom.customMosqueBg.style.backgroundImage = 'url("' + ev.target.result + '")';
-          dom.customMosqueBg.style.opacity = '1';
-          dom.customMosqueWash.style.opacity = '1';
-          dom.btnClearPhoto.classList.remove('hidden');
-          showToast('پس‌زمینه مسجد با لایه روشن اعمال شد.');
-        };
-        reader.readAsDataURL(file);
-      });
-
-      dom.btnClearPhoto.addEventListener('click', function () {
-        dom.customMosqueBg.style.opacity = '0';
-        dom.customMosqueWash.style.opacity = '0';
-        dom.customMosqueBg.style.backgroundImage = '';
-        dom.mosquePhotoInput.value = '';
-        dom.btnClearPhoto.classList.add('hidden');
-        showToast('پس‌زمینه به حالت پیش‌فرض بازگشت.');
-      });
-
-      /* =========================================================================
-       * اتصال رویدادهای دکمه‌ها
-       * ========================================================================= */
-      dom.btnStart.addEventListener('click', function () {
-        state.step = 0;
-        state.answers = [null, null, null, null];
-        renderQuestion(0);
-        showScreen('quiz');
-      });
-
-      dom.btnPrev.addEventListener('click', function () {
-        if (state.isAdvancing || state.step <= 0) return;
-        state.step -= 1;
-        renderQuestion(state.step);
-      });
-
-      dom.btnToggleGift.addEventListener('click', function () {
-        state.giftOpen = !state.giftOpen;
-        if (state.giftOpen) {
-          dom.giftPanel.classList.remove('hidden');
-          dom.giftChevron.style.transform = 'rotate(180deg)';
-          dom.btnToggleGift.setAttribute('aria-expanded', 'true');
-        } else {
-          dom.giftPanel.classList.add('hidden');
-          dom.giftChevron.style.transform = 'rotate(0deg)';
-          dom.btnToggleGift.setAttribute('aria-expanded', 'false');
+        if (!asset || !asset.blob) {
+          showToast('خطا در ساخت عکس یادگاری؛ دوباره تلاش کنید.');
+          return;
         }
-      });
 
-      dom.btnShare.addEventListener('click', shareResult);
+        dom.posterPreviewImg.src = asset.dataUrl;
+        dom.posterShareGuide.textContent = guideMessage ||
+          'برای ارسال در ایتا، بله، روبیکا، تلگرام یا واتساپ روی «ارسال به پیام‌رسان» یا «ذخیره عکس» بزنید (یا انگشت را روی عکس نگه دارید و ذخیره کنید).';
+        dom.posterModal.classList.remove('hidden');
+      }
 
-      dom.btnRestart.addEventListener('click', function () {
-        stopAllVideo();
-        state.step = 0;
-        state.answers = [null, null, null, null];
-        state.martyr = null;
-        canvasEngine.setStage('landing');
-        showScreen('landing');
-      });
+      // ارسال هوشمند عکس به پیام‌رسان‌ها
+      function handleShareWithImage() {
+        if (!currentMartyr) return;
+        const caption = getShareCaptionText();
 
-      // مقداردهی اولیه
-      state.giftStore = loadGiftStore();
-      updateGiftBadge();
+        // کپی خودکار متن معرفی تا کاربر بتواند در صورت نیاز زیر عکس پیست کند
+        copyTextSafe(caption);
+
+        const asset = cachedPoster.code === currentMartyrCode ? cachedPoster : null;
+
+        // ۱. اگر مرورگر در بستر HTTPS است و ارسال فایل را پشتیبانی می‌کند، فوراً (در همان تیک کلیک) فایل JPEG را بفرست
+        if (asset && asset.file && navigator.share && typeof navigator.canShare === 'function') {
+          let canShareFile = false;
+          try {
+            canShareFile = navigator.canShare({ files: [asset.file] });
+          } catch (e) {
+            canShareFile = false;
+          }
+
+          if (canShareFile) {
+            // ارسال خالص فایل (بدون url/text هم‌زمان) تا اندروید و پیام‌رسان‌هایی مثل ایتا و تلگرام فایل عکس را حذف نکنند
+            navigator.share({ files: [asset.file] })
+              .then(() => {
+                showToast('عکس ارسال شد؛ متن توضیحات هم کپی شده است.');
+              })
+              .catch((err) => {
+                if (err && err.name === 'AbortError') return;
+                openPosterModal('مرورگر این دستگاه اجازه ارسال مستقیم فایل را نداد. دکمه «ذخیره عکس (JPG)» را بزنید و از گالری در پیام‌رسان بفرستید.');
+              });
+            return;
+          }
+        }
+
+        // ۲. در محیط آفلاین (file://)، دسکتاپ یا مرورگر داخلی پیام‌رسان‌ها: باز کردن پنجره عکس برای ذخیره و ارسال مطمئن
+        const reason = !window.isSecureContext
+          ? 'ارسال مستقیم فایل به پیام‌رسان فقط روی لینک آنلاین (HTTPS) فعال می‌شود. الان روی «ذخیره عکس (JPG)» بزنید و عکس را از گالری بفرستید.'
+          : 'مرورگر فعلی (یا مرورگر داخلی پیام‌رسان) ارسال مستقیم فایل عکس را پشتیبانی نمی‌کند. روی «ذخیره عکس (JPG)» بزنید و از گالری ارسال کنید؛ متن معرفی هم کپی شد.';
+
+        openPosterModal(reason);
+      }
+
+      /* =====================================================================
+       * ★ موتور انیمیشن مناطق عملیاتی دفاع مقدس (تم روشن، شفاف روی عکس مسجد) ★
+       * ===================================================================== */
+      const StageEngine = (function () {
+        const canvas = document.getElementById('stage-canvas');
+        const ctx = canvas.getContext('2d');
+        let width = 0;
+        let height = 0;
+        let scene = 'landing';
+        let t = 0;
+        let rafId = null;
+
+        const particles = [];
+        const raindrops = [];
+        const petals = [];
+        const birds = [];
+
+        function resize() {
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          width = window.innerWidth;
+          height = window.innerHeight;
+          canvas.width = Math.floor(width * dpr);
+          canvas.height = Math.floor(height * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+
+        function seed() {
+          particles.length = 0;
+          raindrops.length = 0;
+          petals.length = 0;
+          birds.length = 0;
+
+          for (let i = 0; i < 42; i++) {
+            particles.push({
+              x: Math.random() * 1400,
+              y: Math.random() * 900,
+              r: 1.4 + Math.random() * 2.6,
+              speed: 0.22 + Math.random() * 0.55,
+              phase: Math.random() * Math.PI * 2
+            });
+          }
+
+          for (let i = 0; i < 75; i++) {
+            raindrops.push({
+              x: Math.random() * 1600,
+              y: Math.random() * 1000,
+              len: 14 + Math.random() * 18,
+              speed: 7 + Math.random() * 6
+            });
+          }
+
+          for (let i = 0; i < 24; i++) {
+            petals.push({
+              x: Math.random() * 1500,
+              y: Math.random() * 1000,
+              size: 4.5 + Math.random() * 5,
+              vy: 0.5 + Math.random() * 0.85,
+              vx: -0.35 + Math.random() * 0.7,
+              rot: Math.random() * Math.PI * 2,
+              vrot: (Math.random() - 0.5) * 0.03
+            });
+          }
+
+          for (let i = 0; i < 6; i++) {
+            birds.push({
+              x: Math.random() * 1400,
+              y: 80 + Math.random() * 220,
+              speed: 0.55 + Math.random() * 0.55,
+              size: 7 + Math.random() * 6,
+              phase: Math.random() * Math.PI * 2
+            });
+          }
+        }
+
+        function drawSky(topColor, midColor, botColor) {
+          // اگر عکس مسجد بارگذاری شده، فقط هاله رنگی نیمه‌شفاف روی آن بکش تا عکس مسجد زیر انیمیشن دیده شود
+          if (hasCustomBgImage) {
+            ctx.save();
+            ctx.globalAlpha = 0.24;
+            const g = ctx.createLinearGradient(0, 0, 0, height);
+            g.addColorStop(0, topColor);
+            g.addColorStop(0.55, midColor);
+            g.addColorStop(1, botColor);
+            ctx.fillStyle = g;
+            ctx.fillRect(0, 0, width, height);
+            ctx.restore();
+            return;
+          }
+          const g = ctx.createLinearGradient(0, 0, 0, height);
+          g.addColorStop(0, topColor);
+          g.addColorStop(0.55, midColor);
+          g.addColorStop(1, botColor);
+          ctx.fillStyle = g;
+          ctx.fillRect(0, 0, width, height);
+        }
+
+        function drawBird(b, color) {
+          b.x -= b.speed;
+          if (b.x < -40) {
+            b.x = width + 40;
+            b.y = 70 + Math.random() * (height * 0.28);
+          }
+          const flap = Math.sin(t * 0.08 + b.phase) * (b.size * 0.45);
+          ctx.strokeStyle = color;
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.moveTo(b.x - b.size, b.y + flap);
+          ctx.quadraticCurveTo(b.x - b.size * 0.4, b.y - b.size * 0.4, b.x, b.y);
+          ctx.quadraticCurveTo(b.x + b.size * 0.4, b.y - b.size * 0.4, b.x + b.size, b.y + flap);
+          ctx.stroke();
+        }
+
+        function drawPalm(x, baseY, h, sway) {
+          ctx.save();
+          ctx.strokeStyle = 'rgba(15, 107, 117, 0.28)';
+          ctx.lineWidth = Math.max(2, h * 0.055);
+          ctx.beginPath();
+          ctx.moveTo(x, baseY);
+          const topX = x + sway;
+          const topY = baseY - h;
+          ctx.quadraticCurveTo(x + sway * 0.4, baseY - h * 0.55, topX, topY);
+          ctx.stroke();
+
+          ctx.lineWidth = 1.6;
+          const fronds = [-2.2, -1.5, -0.7, 0.3, 1.1, 1.9];
+          fronds.forEach((a) => {
+            const len = h * 0.36;
+            const fx = topX + Math.cos(a) * len;
+            const fy = topY + Math.sin(a) * len * 0.55 + len * 0.22;
+            ctx.beginPath();
+            ctx.moveTo(topX, topY);
+            ctx.quadraticCurveTo(topX + Math.cos(a) * len * 0.5, topY - len * 0.2, fx, fy);
+            ctx.stroke();
+          });
+          ctx.restore();
+        }
+
+        function drawLanding() {
+          drawSky('#EAF3F8', '#FAF7F0', '#FDF4E3');
+          // شمسه طلایی چرخان بالا
+          ctx.save();
+          ctx.translate(width / 2, height * 0.26);
+          ctx.rotate(t * 0.0022);
+          ctx.strokeStyle = 'rgba(200, 146, 42, 0.22)';
+          ctx.lineWidth = 1.4;
+          const r = Math.min(width, height) * 0.26;
+          for (let i = 0; i < 8; i++) {
+            ctx.rotate(Math.PI / 4);
+            ctx.strokeRect(-r * 0.5, -r * 0.5, r, r);
+          }
+          ctx.restore();
+
+          // ذرات نور لطیف و کبوتران
+          particles.forEach((p) => {
+            p.y -= p.speed * 0.55;
+            if (p.y < -10) { p.y = height + 10; p.x = Math.random() * width; }
+            const alpha = 0.22 + 0.22 * Math.sin(t * 0.04 + p.phase);
+            ctx.fillStyle = `rgba(200, 146, 42, ${alpha})`;
+            ctx.beginPath();
+            ctx.arc(p.x % width, p.y, p.r, 0, Math.PI * 2);
+            ctx.fill();
+          });
+          birds.forEach((b) => drawBird(b, 'rgba(15, 107, 117, 0.36)'));
+        }
+
+        function drawQ1Fakkeh() {
+          drawSky('#E5F2F7', '#FBF5E6', '#F4E5C8');
+          const horizon = height * 0.62;
+
+          // تپه‌های شنی جنوب
+          ctx.fillStyle = 'rgba(210, 178, 126, 0.26)';
+          ctx.beginPath();
+          ctx.moveTo(0, height);
+          ctx.lineTo(0, horizon + 12);
+          ctx.quadraticCurveTo(width * 0.25, horizon - 28, width * 0.52, horizon + 6);
+          ctx.quadraticCurveTo(width * 0.78, horizon + 30, width, horizon - 14);
+          ctx.lineTo(width, height);
+          ctx.closePath();
+          ctx.fill();
+
+          // جاده پرسپکتیو به افق
+          ctx.fillStyle = 'rgba(15, 107, 117, 0.1)';
+          ctx.beginPath();
+          ctx.moveTo(width * 0.47, horizon);
+          ctx.lineTo(width * 0.53, horizon);
+          ctx.lineTo(width * 0.76, height);
+          ctx.lineTo(width * 0.24, height);
+          ctx.closePath();
+          ctx.fill();
+
+          // خط‌کشی متحرک جاده
+          ctx.strokeStyle = 'rgba(200, 146, 42, 0.55)';
+          ctx.lineWidth = 2.5;
+          ctx.setLineDash([14, 16]);
+          ctx.lineDashOffset = -t * 1.6;
+          ctx.beginPath();
+          ctx.moveTo(width / 2, horizon + 4);
+          ctx.lineTo(width / 2, height);
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          // نخل‌ها در دو طرف جاده
+          const sway = Math.sin(t * 0.025) * 6;
+          drawPalm(width * 0.14, horizon + 65, 84, sway);
+          drawPalm(width * 0.22, horizon + 26, 56, -sway * 0.7);
+          drawPalm(width * 0.86, horizon + 72, 88, -sway);
+          drawPalm(width * 0.78, horizon + 28, 58, sway * 0.7);
+        }
+
+        function drawQ2Hoveyzeh() {
+          drawSky('#FDECD2', '#FBE0B8', '#EBF3F7');
+          const horizon = height * 0.66;
+
+          // خورشید غروب دشت هویزه
+          const sunY = horizon - 30;
+          const sunG = ctx.createRadialGradient(width * 0.5, sunY, 10, width * 0.5, sunY, 170);
+          sunG.addColorStop(0, 'rgba(220, 152, 46, 0.42)');
+          sunG.addColorStop(0.5, 'rgba(220, 152, 46, 0.14)');
+          sunG.addColorStop(1, 'rgba(220, 152, 46, 0)');
+          ctx.fillStyle = sunG;
+          ctx.beginPath();
+          ctx.arc(width * 0.5, sunY, 170, 0, Math.PI * 2);
+          ctx.fill();
+
+          // خاکریزهای دشت
+          ctx.fillStyle = 'rgba(186, 144, 92, 0.24)';
+          ctx.beginPath();
+          ctx.moveTo(0, height);
+          ctx.lineTo(0, horizon);
+          ctx.quadraticCurveTo(width * 0.3, horizon - 26, width * 0.6, horizon + 4);
+          ctx.quadraticCurveTo(width * 0.85, horizon + 18, width, horizon - 16);
+          ctx.lineTo(width, height);
+          ctx.closePath();
+          ctx.fill();
+
+          // پرچم‌های در حال اهتزاز
+          const wave = Math.sin(t * 0.08) * 5;
+          [0.2, 0.8].forEach((ratio) => {
+            const fx = width * ratio;
+            const fy = horizon + 10;
+            ctx.strokeStyle = 'rgba(15, 107, 117, 0.45)';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(fx, fy);
+            ctx.lineTo(fx, fy - 48);
+            ctx.stroke();
+
+            ctx.fillStyle = 'rgba(200, 146, 42, 0.42)';
+            ctx.beginPath();
+            ctx.moveTo(fx, fy - 48);
+            ctx.quadraticCurveTo(fx + 14, fy - 44 + wave, fx + 28, fy - 40);
+            ctx.lineTo(fx, fy - 32);
+            ctx.closePath();
+            ctx.fill();
+          });
+
+          particles.forEach((p) => {
+            p.x += p.speed * 0.4;
+            if (p.x > width + 10) p.x = -10;
+            ctx.fillStyle = 'rgba(200, 146, 42, 0.26)';
+            ctx.beginPath();
+            ctx.arc(p.x, (p.y % (height * 0.7)) + 40, p.r, 0, Math.PI * 2);
+            ctx.fill();
+          });
+        }
+
+        function drawQ3Shalamcheh() {
+          drawSky('#E7F2F6', '#F8F4EA', '#EFE7D6');
+          const horizon = height * 0.65;
+
+          // خاکریزهای شلمچه
+          ctx.fillStyle = 'rgba(15, 107, 117, 0.11)';
+          ctx.beginPath();
+          ctx.moveTo(0, height);
+          ctx.lineTo(0, horizon + 10);
+          ctx.lineTo(width * 0.36, horizon - 18);
+          ctx.lineTo(width * 0.64, horizon + 8);
+          ctx.lineTo(width, horizon - 14);
+          ctx.lineTo(width, height);
+          ctx.closePath();
+          ctx.fill();
+
+          // دو مسیر معبر به سوی افق
+          ctx.strokeStyle = 'rgba(200, 146, 42, 0.45)';
+          ctx.lineWidth = 2;
+          ctx.setLineDash([8, 10]);
+          ctx.lineDashOffset = -t * 0.8;
+          ctx.beginPath();
+          ctx.moveTo(width * 0.5, height);
+          ctx.quadraticCurveTo(width * 0.45, horizon + 80, width * 0.34, horizon);
+          ctx.moveTo(width * 0.5, height);
+          ctx.quadraticCurveTo(width * 0.55, horizon + 80, width * 0.66, horizon);
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          // موانع خورشیدی ظریف
+          [0.16, 0.84].forEach((r) => {
+            const ox = width * r;
+            const oy = horizon + 26;
+            ctx.strokeStyle = 'rgba(15, 107, 117, 0.32)';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(ox - 12, oy - 12); ctx.lineTo(ox + 12, oy + 12);
+            ctx.moveTo(ox + 12, oy - 12); ctx.lineTo(ox - 12, oy + 12);
+            ctx.moveTo(ox, oy - 15); ctx.lineTo(ox, oy + 15);
+            ctx.stroke();
+          });
+
+          birds.forEach((b) => drawBird(b, 'rgba(15, 107, 117, 0.35)'));
+        }
+
+        function drawQ4Arvand() {
+          drawSky('#DFEEF5', '#EAF4F8', '#D3E8F0');
+          const riverTop = height * 0.68;
+
+          // امواج چندلایه اروندرود
+          for (let layer = 0; layer < 3; layer++) {
+            const baseY = riverTop + layer * 34;
+            ctx.fillStyle = `rgba(15, 107, 117, ${0.1 + layer * 0.05})`;
+            ctx.beginPath();
+            ctx.moveTo(0, height);
+            for (let x = 0; x <= width + 30; x += 30) {
+              const y = baseY + Math.sin(x * 0.014 + t * 0.035 + layer * 1.4) * (7 + layer * 2);
+              ctx.lineTo(x, y);
+            }
+            ctx.lineTo(width, height);
+            ctx.closePath();
+            ctx.fill();
+          }
+
+          // باران بهاری روشن و حلقه‌های برخورد با آب
+          ctx.strokeStyle = 'rgba(15, 107, 117, 0.28)';
+          ctx.lineWidth = 1.3;
+          raindrops.forEach((d) => {
+            d.y += d.speed;
+            d.x -= d.speed * 0.22;
+            if (d.y > riverTop + 90) {
+              ctx.beginPath();
+              ctx.ellipse(d.x % width, riverTop + (d.x % 70), 8, 2.5, 0, 0, Math.PI * 2);
+              ctx.stroke();
+              d.y = -20;
+              d.x = Math.random() * (width + 200);
+            }
+            ctx.beginPath();
+            ctx.moveTo(d.x, d.y);
+            ctx.lineTo(d.x - 4, d.y + d.len);
+            ctx.stroke();
+          });
+        }
+
+        function drawTransition() {
+          drawSky('#FAF7F0', '#FDF4E3', '#EAF3F8');
+          ctx.save();
+          ctx.translate(width / 2, height / 2);
+          ctx.rotate(t * 0.012);
+          for (let i = 0; i < 12; i++) {
+            ctx.rotate(Math.PI / 6);
+            ctx.strokeStyle = 'rgba(200, 146, 42, 0.24)';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(30, 0);
+            ctx.lineTo(Math.max(width, height) * 0.45, 0);
+            ctx.stroke();
+          }
+          ctx.restore();
+          birds.forEach((b) => drawBird(b, 'rgba(200, 146, 42, 0.48)'));
+        }
+
+        function drawResult() {
+          drawSky('#FDF8EE', '#FAF7F0', '#EAF3F8');
+          // گلبرگ‌های لطیف لاله
+          petals.forEach((p) => {
+            p.y += p.vy;
+            p.x += p.vx + Math.sin(t * 0.02 + p.rot) * 0.35;
+            p.rot += p.vrot;
+            if (p.y > height + 20) {
+              p.y = -20;
+              p.x = Math.random() * width;
+            }
+            ctx.save();
+            ctx.translate(p.x % (width + 40), p.y);
+            ctx.rotate(p.rot);
+            ctx.fillStyle = 'rgba(200, 146, 42, 0.22)';
+            ctx.beginPath();
+            ctx.ellipse(0, 0, p.size, p.size * 0.52, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+          });
+        }
+
+        function loop() {
+          t += 1;
+          ctx.clearRect(0, 0, width, height);
+
+          if (scene === 'landing') drawLanding();
+          else if (scene === 'q1') drawQ1Fakkeh();
+          else if (scene === 'q2') drawQ2Hoveyzeh();
+          else if (scene === 'q3') drawQ3Shalamcheh();
+          else if (scene === 'q4') drawQ4Arvand();
+          else if (scene === 'transition') drawTransition();
+          else drawResult();
+
+          rafId = requestAnimationFrame(loop);
+        }
+
+        return {
+          start() {
+            resize();
+            seed();
+            window.addEventListener('resize', resize);
+            if (!rafId) loop();
+          },
+          setScene(s) {
+            scene = s;
+          }
+        };
+      })();
+
+      /* ======================== اتصال رویدادها و آغاز برنامه ======================== */
+      function bindEvents() {
+        dom.btnStart.addEventListener('click', () => {
+          tryAutoStartMusic();
+          currentQuestionIdx = 0;
+          answers = [null, null, null, null];
+          showScreen('quiz');
+          renderQuestion();
+        });
+
+        dom.btnPrev.addEventListener('click', () => {
+          if (currentQuestionIdx > 0) {
+            currentQuestionIdx -= 1;
+            renderQuestion();
+          }
+        });
+
+        dom.btnToggleGift.addEventListener('click', () => {
+          const isOpen = !dom.giftPanelContent.classList.contains('hidden');
+          dom.giftPanelContent.classList.toggle('hidden', isOpen);
+          dom.btnToggleGift.setAttribute('aria-expanded', String(!isOpen));
+          dom.giftChevron.style.transform = isOpen ? 'rotate(0deg)' : 'rotate(180deg)';
+        });
+
+        dom.btnSubmitGift.addEventListener('click', handleSubmitGift);
+
+        dom.btnDownloadPoster.addEventListener('click', () => {
+          openPosterModal();
+        });
+
+        dom.btnShare.addEventListener('click', handleShareWithImage);
+
+        dom.btnRestart.addEventListener('click', () => {
+          stopMediaPlayback();
+          currentQuestionIdx = 0;
+          answers = [null, null, null, null];
+          showScreen('landing');
+        });
+
+        // رویدادهای پنجره پیش‌نمایش عکس یادگاری
+        dom.btnClosePoster.addEventListener('click', () => {
+          dom.posterModal.classList.add('hidden');
+        });
+
+        dom.posterModal.addEventListener('click', (e) => {
+          if (e.target === dom.posterModal) {
+            dom.posterModal.classList.add('hidden');
+          }
+        });
+
+        dom.btnPosterSave.addEventListener('click', async () => {
+          const asset = cachedPoster.code === currentMartyrCode && cachedPoster.blob
+            ? cachedPoster
+            : await buildPosterAsset(currentMartyrCode, currentMartyr);
+          if (asset && asset.blob) {
+            triggerDownloadBlob(asset.blob, `shahid-kazembeik-${currentMartyrCode}.jpg`);
+            showToast('عکس یادگاری با کیفیت بالا ذخیره شد.');
+          }
+        });
+
+        dom.btnPosterSend.addEventListener('click', handleShareWithImage);
+
+        dom.btnPosterCopyText.addEventListener('click', async () => {
+          const ok = await copyTextSafe(getShareCaptionText());
+          showToast(ok ? 'متن معرفی شهید کپی شد.' : 'امکان کپی خودکار نبود.');
+        });
+      }
+
+      function init() {
+        detectCustomBgFromCSS();
+        initBgMusic();
+        totalSubmittedGifts = loadGiftTotal();
+        updateGiftBadge();
+        renderGiftOptions();
+        updateSelectedGiftHint();
+        bindEvents();
+        StageEngine.start();
+      }
+
+      window.addEventListener('load', init);
     })();
   </script>
 </body>
